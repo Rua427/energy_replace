@@ -133,7 +133,7 @@ const views=[Cover,Framing,History,Fuel,Pikachu,Quiz,Region,Countries,Trend,...d
 export function Slide({index:i,active,open,reveal,step,revealStep,title,edit,inspect}){
  const View=views[i]
  const slide=useRef(null)
- useSlideCount(slide,active&&(i!==5||open)&&i<views.length-2)
+ useSlideCount(slide,active&&(i!==5||open)&&i!==14&&i!==15)
  return <section ref={slide} className={'slide s'+i+(active?' active':'')} aria-hidden={!active} inert={!active} aria-label={i+1+'장 '+title}>
  <header><span>{labels[i]}　 <i>/</i>　{source[i]}</span><span>{String(i+1).padStart(2,'0')}　/　{views.length}</span></header>
  <h1 key={String(edit&&active)} contentEditable={edit&&active} suppressContentEditableWarning spellCheck="false">{!i&&title===titles[0]&&!edit?<>한국은 언제<br/><span>화석발전을</span><br/>멈출 수 있을까?</>:title}</h1>

@@ -23,13 +23,15 @@ const stepTexts={
  14:['2100년에는 2경 6,459조원...','2200년에는 136경 7,527조원...?','2300년에는 5,079경 4,188조원?????'],
  15:['2300년 비용 5,079경 4,188조원을 연봉 10억 원으로 모으는 가정입니다.','필요한 기간은 약 507.9억 년입니다.','지구 나이 약 45.4억 년보다 훨씬 깁니다.']
 }
-const titleKey='energy-consumption-16-earth-10eok-titles'
+const titleKey='energy-consumption-17-conclusion-titles'
 const getTitles=()=>{
  try{
   const current=JSON.parse(localStorage.getItem(titleKey))
   if(Array.isArray(current)&&current.length===titles.length)return current
+  const prev16=JSON.parse(localStorage.getItem('energy-consumption-16-earth-10eok-titles'))
+  if(Array.isArray(prev16)&&prev16.length===titles.length-1)return [...prev16,titles[titles.length-1]]
   const prev15=JSON.parse(localStorage.getItem('energy-consumption-15-pika-titles'))
-  if(Array.isArray(prev15)&&prev15.length===titles.length-1)return [...prev15,titles[titles.length-1]]
+  if(Array.isArray(prev15)&&prev15.length===titles.length-2)return [...prev15,...titles.slice(-2)]
   for(const key of ['energy-consumption-14-titles','energy-consumption-15-titles','energy-demand-22-titles','energy-wind-15-titles','energy-wind-14-titles','energy-mix-12-final-titles','energy-mix-17-titles']){
    const previous=JSON.parse(localStorage.getItem(key))
    if(Array.isArray(previous)&&previous.length>=8)return [...previous.slice(0,4),titles[4],...previous.slice(4,8),...titles.slice(9)]
