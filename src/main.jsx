@@ -14,39 +14,39 @@ const fit=()=>{
  const scale=Math.min(innerWidth/1920,innerHeight/1080)
  return `translate(${(innerWidth-1920*scale)/2}px,${(innerHeight-1080*scale)/2}px) scale(${scale})`
 }
-const titleKey='energy-wind-15-titles'
-const insertCostScale=previous=>[...previous.slice(0,11),titles[11],...previous.slice(11)]
+const titleKey='energy-consumption-14-titles'
 const getTitles=()=>{
  try{
   const current=JSON.parse(localStorage.getItem(titleKey))
   if(Array.isArray(current)&&current.length===titles.length)return current
-  const priorDeck=JSON.parse(localStorage.getItem('energy-wind-14-titles'))
-  if(Array.isArray(priorDeck)&&priorDeck.length===14)return insertCostScale(priorDeck)
-  const previous=JSON.parse(localStorage.getItem('energy-mix-12-final-titles')||localStorage.getItem('energy-mix-17-titles'))
-  if(Array.isArray(previous)&&[12,17].includes(previous.length))return [...insertCostScale(previous.slice(0,12)),...titles.slice(13)]
-  return titles
- }catch{return titles}
+  for(const key of ['energy-consumption-15-titles','energy-demand-22-titles','energy-wind-15-titles','energy-wind-14-titles','energy-mix-12-final-titles','energy-mix-17-titles']){
+   const previous=JSON.parse(localStorage.getItem(key))
+   if(Array.isArray(previous)&&previous.length>=8)return [...previous.slice(0,8),...titles.slice(8)]
+  }
+ }catch{}
+ return titles
 }
 
 // === Presenter notes stay in their own browser window ===
-function Notes({popup,index,next,prev,open,headings}){
+function Notes({popup,index,next,prev,open,step,headings}){
  const [heading,...lines]=notes[index]
  useEffect(()=>{popup.scrollTo(0,0);popup.document.body.scrollTop=0},[index,popup])
  return createPortal(<article className="notes">
-  <nav><button onClick={prev} disabled={!index}>← 이전</button><b>{heading}</b><button onClick={next} disabled={index===last}>{index===4&&!open?'정답 공개':'다음'} →</button></nav>
+  <nav><button onClick={prev} disabled={!index}>← 이전</button><b>{heading}</b><button onClick={next} disabled={index===last&&step>=3}>{index===4&&!open?'정답 공개':index===last&&step<3?`${[2100,2200,2300][step]}년 공개`:'다음'} →</button></nav>
   <h2>{headings[index]}</h2>{lines.map((p,i)=>p.startsWith('>')?<aside key={i}>{p.slice(2)}</aside>:<p key={i}>{p}</p>)}
   {index<last&&<aside>다음 장　{headings[index+1]}</aside>}</article>,popup.document.body)
 }
 function App(){
- const [index,setIndex]=useState(readIndex),[open,setOpen]=useState(false),[popup,setPopup]=useState(null)
+ const [index,setIndex]=useState(readIndex),[open,setOpen]=useState(false),[step,setStep]=useState(0),[popup,setPopup]=useState(null)
  const [transform,scale]=useState(fit),[edit,setEdit]=useState(false),[headings,setHeadings]=useState(getTitles)
  const [message,notify]=useState(''),[show,visible]=useState(true)
  const [detail,inspect]=useState(null)
  const touch=useRef(null),timer=useRef(null)
+ const finalSteps=3
  const move=i=>{if(edit)return; i=clamp(i);if(i!==index)location.hash=String(i+1)}
- const analysisPage=({7:1,8:6,9:1,10:3,11:3,12:3,13:11,14:11})[index]??0
- const next=()=>index===4&&!open?setOpen(true):move(index+1)
- const prev=()=>index===4&&open?setOpen(false):move(index-1)
+ const analysisPage=index>=11?1:0
+ const next=()=>index===4&&!open?setOpen(true):index===last&&step<finalSteps?setStep(s=>Math.min(finalSteps,s+1)):move(index+1)
+ const prev=()=>index===4&&open?setOpen(false):index===last&&step>0?setStep(s=>Math.max(0,s-1)):move(index-1)
  const wake=()=>{visible(true);clearTimeout(timer.current);timer.current=setTimeout(()=>visible(false),2900)}
  const tell=s=>{notify(s);setTimeout(()=>notify(''),3500)}
  const present=()=>{
@@ -75,7 +75,7 @@ function App(){
  const startEdit=()=>{setEdit(true);requestAnimationFrame(()=>document.querySelector('.active h1').focus())}
  useEffect(()=>{
   const resized=()=>scale(fit())
-  const sync=()=>{setIndex(readIndex());setOpen(false);setEdit(false)}
+  const sync=()=>{setIndex(readIndex());setOpen(false);setStep(0);setEdit(false)}
   window.addEventListener('resize',resized);window.addEventListener('hashchange',sync)
   window.addEventListener('pointermove',wake);wake()
   return ()=>{window.removeEventListener('resize',resized);window.removeEventListener('hashchange',sync);window.removeEventListener('pointermove',wake);clearTimeout(timer.current)}
@@ -90,7 +90,8 @@ function App(){
    }
    if(e.altKey||e.metaKey||e.ctrlKey)return
    if(e.target.closest?.('button:focus-visible')&&['Enter',' '].includes(e.key))return
-   const action={ArrowRight:next,ArrowDown:next,PageDown:next,' ':next,ArrowLeft:prev,ArrowUp:prev,PageUp:prev,Home:()=>move(0),End:()=>move(last),c:()=>inspect(analysisPage),p:present,f:full,e:startEdit}[e.key]
+   const shortcut=({KeyC:'c',KeyP:'p',KeyF:'f',KeyE:'e'})[e.code]??e.key
+   const action={ArrowRight:next,ArrowDown:next,PageDown:next,' ':next,ArrowLeft:prev,ArrowUp:prev,PageUp:prev,Home:()=>move(0),End:()=>move(last),c:()=>inspect(analysisPage),p:present,f:full,e:startEdit}[shortcut]
    if(action){e.preventDefault();action()}
   }
   window.addEventListener('keydown',keys);popup?.addEventListener('keydown',keys)
@@ -100,19 +101,19 @@ function App(){
  })
  return <div className="deck-viewport" onTouchStart={e=>{touch.current=e.touches[0].clientX}}
  onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-touch.current;if(edit)return;if(Math.abs(dx)>48)dx<0?next():prev();else wake()}}>
-  <main className="deck-stage" style={{transform}}>{headings.map((title,i)=><Slide key={i} index={i} title={title} inspect={inspect} active={i===index} open={open} reveal={()=>setOpen(true)} edit={edit}/>)}</main>
-  <span className="sr" aria-live="polite">{index+1} / {titles.length}　{headings[index]} {index===4&&open?'총소비량은 경기권, 1인당은 충청권이 1위입니다.':''}</span>
+  <main className="deck-stage" style={{transform}}>{headings.map((title,i)=><Slide key={i} index={i} title={title} inspect={inspect} active={i===index} open={open} reveal={()=>setOpen(true)} step={step} revealStep={()=>setStep(s=>Math.min(finalSteps,s+1))} edit={edit}/>)}</main>
+  <span className="sr" aria-live="polite">{index+1} / {titles.length}　{headings[index]} {index===4&&open?'총소비량은 경기권, 1인당은 충청권이 1위입니다.':''}{index===last&&step>0?['2100년에는 2경 6,459조원...','2200년에는 136경 7,527조원...?','2300년에는 5,079경 4,188조원?????'][step-1]:''}</span>
   <nav aria-label="발표 조작" className={'controls '+(show||edit?'show':'')}>
    {edit?<button onClick={save}>제목 저장　⌘ / Ctrl + S</button>:<>
     <button onClick={prev} disabled={index===0} aria-label="이전 장">←</button>
-    <button onClick={next} disabled={index===last} aria-label={index===4&&!open?'퀴즈 정답 공개':'다음 장'}>→</button>
+    <button onClick={next} disabled={index===last&&step>=finalSteps} aria-label={index===4&&!open?'퀴즈 정답 공개':index===last&&step<finalSteps?`${[2100,2200,2300][step]}년 비용 공개`:'다음 장'}>→</button>
     <button onClick={()=>inspect(analysisPage)}>분석 <kbd>C</kbd></button><button onClick={present}>대본 <kbd>P</kbd></button><button onClick={full}>전체 화면 <kbd>F</kbd></button>
    </>}
   </nav>
   {!edit&&<button className="editBtn" onClick={startEdit}>제목 편집 E</button>}
   {detail!==null&&<Analysis initial={detail} slide={index+1} close={()=>inspect(null)}/>}
   {message&&<div className="toast" role="status">{message}</div>}
-  {popup&&!popup.closed&&<Notes {...{popup,index,next,prev,open,headings}}/>}
+  {popup&&!popup.closed&&<Notes {...{popup,index,next,prev,open,step,headings}}/>}
  </div>
 }
 createRoot(document.getElementById('root')).render(<App/>)

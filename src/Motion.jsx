@@ -20,18 +20,20 @@ export function Count({value,digits=0,mode='',suffix='' }){
  </span>
 }
 
-export function useSlideCount(ref,trigger,featureTotal=false){
+export function useSlideCount(ref,trigger,featureTotal=false,customDuration){
  useLayoutEffect(()=>{
   const element=ref.current
+  if(!element)return
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
   let frame=0
   const stop=()=>{
    cancelAnimationFrame(frame)
+   if(!element)return
    element.classList.remove('counting','cost-intro','cost-arriving')
   }
   const start=()=>{
    stop()
-   if(!trigger||motion.matches)return
+   if(!element||!trigger||motion.matches)return
    const total=featureTotal?element.querySelector('.costTotal'):null
    const counters=[...(total??element).querySelectorAll('[data-count]')].map(node=>({
     output:node.querySelector('.runningValue'), value:Number(node.dataset.count),
@@ -46,7 +48,7 @@ export function useSlideCount(ref,trigger,featureTotal=false){
     element.style.setProperty('--cost-center-y',`${(stage.top+stage.height/2-amount.top-amount.height/2)/scale}px`)
     element.classList.add('cost-intro')
    }
-   const duration=total?3000:1050
+   const duration=customDuration??(total?3000:1050)
    const beginning=performance.now()
    const draw=now=>{
     const time=Math.min(1,Math.max(0,(now-beginning)/duration))
@@ -70,5 +72,5 @@ export function useSlideCount(ref,trigger,featureTotal=false){
    stop()
    motion.removeEventListener('change',start)
   }
- },[ref,trigger,featureTotal])
+ },[ref,trigger,featureTotal,customDuration])
 }

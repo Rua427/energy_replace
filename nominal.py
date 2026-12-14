@@ -83,8 +83,7 @@ def price_schedule(real, prefix=None):
 
     return result, details, scenarios
 
-result, details, scenarios = calculate()
-
 if __name__ == "__main__":
+    result, details, scenarios = calculate()
     print(scenarios.to_string(index=False))
     print(details.iloc[-1].to_string())

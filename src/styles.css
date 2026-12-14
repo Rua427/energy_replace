@@ -13,7 +13,7 @@ strong{display:block;color:var(--mint);font-size:153px;letter-spacing:-.04em;fon
 em{font-size:50px;font-style:normal;letter-spacing:-.04em}
 small,.headings{font-size:30px;color:var(--soft)}
 .bottom{position:absolute;bottom:78px;left:110px;right:110px;padding-top:29px;border-top:2px solid var(--line);font-size:31px;color:var(--soft)}
-.active h1,.active .pair,.active .framing,.active .history,.active .region,.active .mix,.active .target,.active .flow,.active .conclusion,.active .fuel{animation:enter .45s both}
+.active h1,.active .pair,.active .framing,.active .history,.active .region,.active .mix,.active .target,.active .flow,.active .conclusion,.active .fuel,.active .growthLayout,.active .lab{animation:enter .45s both}
 @keyframes enter{from{opacity:0;transform:translateY(16px)}}
 .cover{position:absolute;inset:0;z-index:-1}
 .s0{isolation:isolate}
@@ -169,7 +169,7 @@ tr>:first-child{text-align:left}
 .yearCalc,.siteDiff{justify-content:space-between}
 .yearCalc code{color:var(--mint);font-size:29px}
 .yearCalc .inspect,.siteDiff .inspect{margin:0}
-.s9 h1,.s13 h1{font-size:74px}
+.s9 h1{font-size:74px}
 .geo{grid-template-columns:680px 1fr;gap:62px}
 .geo table,.cost table,.outcome table{width:100%}
 .geo caption small{float:right;font-size:27px}
@@ -214,17 +214,6 @@ tr>:first-child{text-align:left}
 .baseCost .amount{font-size:32px;height:70px}
 .baseCost p{font-size:29px;color:var(--soft);margin-top:25px}
 .baseCost p b{font-size:36px;color:var(--mint)}
-.s14 h1{font-size:71px}
-.s10.active :is(h1,.costChart){animation:none}
-@media screen and (prefers-reduced-motion:no-preference){
- .s10.cost-intro :is(header,h1,.costDetail,.costChart,.bottom){visibility:hidden}
- .s10.cost-intro .costTotal{transform:translate(calc(var(--cost-center-x) - 50%),var(--cost-center-y)) scale(1.9)}
- .s10.cost-intro .costTotal .finalValue{position:absolute}
- .s10.cost-arriving .costTotal{animation:costReturn .8s cubic-bezier(.22,1,.36,1)}
- .s10.cost-arriving :is(header,h1,.costDetail,.costChart,.bottom){animation:costReveal .8s ease-out both}
- @keyframes costReturn{from{transform:translate(calc(var(--cost-center-x) - 50%),var(--cost-center-y)) scale(1.9)}}
- @keyframes costReveal{from{opacity:0}}
-}
 
 /* Cost scale comparison */
 .purchaseBudget{margin-top:15px;color:var(--soft);font-size:34px}
@@ -305,4 +294,3 @@ tr>:first-child{text-align:left}
 .windResult strong{font-size:112px;margin:15px 0 22px;white-space:nowrap}
 .windResult em{margin-left:12px;font-size:43px}
 .windResult p{font-size:32px;line-height:1.55}
-.s13 .bottom,.s14 .bottom{font-size:27px;line-height:1.6;padding-top:21px}

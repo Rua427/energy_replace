@@ -98,19 +98,7 @@ def map_svg(raw,z,key):
         s+=label(a,b-10,zone,PAPER,align,28,650)+counter_label(a,b+28,by_zone[zone],1,'%',MINT,align,33,750)
     return s
 
-def charts(out,kr,country,path,z,key,m,cost,day,zero_scenarios=None,zero_curves=None):
-    result={}
-    folder=out/'figures'
-    folder.mkdir(exist_ok=True)
-    def save(name,w,h,s):
-        svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" style="background:{BG}">{s}</svg>'
-        (folder/(name+'.svg')).write_text(svg)
-        result[name]=svg
-    use=pd.read_csv(out.parent/'A_power.csv')
-    s=legend([(98,PAPER,'전력 소비',''),(390,BLUE,'총발전','16 9')])
-    s+=plot(use.year.tolist(),[(use.consumption_GWh.to_numpy()/1000,PAPER,''),(kr.electricity_generation.iloc[:10].to_numpy(),BLUE,'16 9')],
-        [2015,2018,2021,2024],[0,200,400,600,800])
-    save('history',1100,530,s)
+def observed_charts(out, kr, country, save):
     s=''
     for i,(t,k) in enumerate(zip(['석탄','가스','석유'],['coal','gas','oil'])):
         v=kr.loc[2025,k+'_electricity']
@@ -141,6 +129,21 @@ def charts(out,kr,country,path,z,key,m,cost,day,zero_scenarios=None,zero_curves=
     s=legend([(98,MINT,'재생발전량 (TWh)','')])
     s+=plot(kr.index.tolist(),[(kr.renewables_electricity.to_numpy(),MINT,'')],[2015,2018,2020,2023,2025],[0,20,40,60,80],820,475,mode='history')
     save('trend',820,475,s)
+
+def charts(out,kr,country,path,z,key,m,cost,day,zero_scenarios=None,zero_curves=None):
+    result={}
+    folder=out/'figures'
+    folder.mkdir(exist_ok=True)
+    def save(name,w,h,s):
+        svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" style="background:{BG}">{s}</svg>'
+        (folder/(name+'.svg')).write_text(svg)
+        result[name]=svg
+    use=pd.read_csv(out.parent/'A_power.csv')
+    s=legend([(98,PAPER,'전력 소비',''),(390,BLUE,'총발전','16 9')])
+    s+=plot(use.year.tolist(),[(use.consumption_GWh.to_numpy()/1000,PAPER,''),(kr.electricity_generation.iloc[:10].to_numpy(),BLUE,'16 9')],
+        [2015,2018,2021,2024],[0,200,400,600,800])
+    save('history',1100,530,s)
+    observed_charts(out, kr, country, save)
     s=legend([(98,MINT,'재생',''),(308,ORANGE,'화석','16 9')])+label(1124,40,'총발전량 대비 비중',SOFT,'end')
     s+=plot(path.year.tolist(),[(path.renew_pct.to_numpy(),MINT,''),(path.fossil_pct.to_numpy(),ORANGE,'16 9')],
         [2015,2025,2040,m['first_above'],2080,m['full']],[0,20,40,60,80],1190,575,'%',mode='cross',cross=m['cross'])

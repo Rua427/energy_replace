@@ -230,6 +230,7 @@ assert np.isclose(sum(amounts.values()),last.total)
 # The nominal calculation consumes the schedule just written above.
 import runpy
 nominal = runpy.run_path(str(Path(__file__).with_name("nominal.py")))
+nominal["result"], nominal["details"], _ = nominal["calculate"]()
 adj_prices = nominal["calculate"]("mix_")[0]
 
 # begin wind
