@@ -20,7 +20,6 @@ export const titles=[
 ]
 const labels=['한국의 전력 전환','전환 배경과 가정','전국 전력 소비','화석발전 실적','화석발전량 체감','권역별 퀴즈','지역별 수급','국제 비교','발전량 증가 추세',...demandLabels]
 const source=['재생에너지 데이터 분석','2024 GIR  /  2025 OWID','2015–2025  /  KEEI · 한국전력','2025  /  OWID','100만 V · 10,000 A · 1회 1초 가정','2024  /  소비 잠정치','2024  /  지역에너지통계연보','2025  /  OWID','2015–2025  /  OWID',...demandSources]
-function Bottom({children}){return <div className="bottom">{children}</div>}
 function Chart({id,alt}){
  return <div className={'chart '+id+'Chart'} role="img" aria-label={alt} dangerouslySetInnerHTML={{__html:d.charts[id]}}/>
 }
@@ -40,7 +39,7 @@ function Cover(){
  </svg>
 }
 function Framing(){
- return <><div className="row framing">
+ return <div className="row framing">
   <article className="framingCard problem">
    <small className="framingTag orange">전환 배경</small>
    <h2>화석연료 발전은 온실가스의 주요 배출원</h2>
@@ -57,7 +56,6 @@ function Framing(){
    <div className="framingRow"><span>계산할 항목</span><b>수요 증가에 따른 대체 시점과 비용</b></div>
   </article>
  </div>
- <Bottom>전환 부문 배출 비중은 온실가스종합정보센터(2024년 잠정치, 부문별 1위), 전력 배출량과 발전 비중은 OWID(2025년) 기준입니다.</Bottom></>
 }
 
 // === Python and chart components ===
@@ -78,18 +76,16 @@ function Quiz({open,reveal}){
 }
 
 function History(){
- return <><div className="wide row"><div><small>2025년 전력 소비량</small>
+ return <div className="wide row"><div><small>2025년 전력 소비량</small>
  <div className="salesHeadline"><strong><Count value={d.demand.currentSales} digits={1}/></strong>
  <div><b>+<Count value={d.demand.sales} digits={3}/></b><small>TWh/년</small></div></div>
  <h3>TWh</h3><p>2020~2025년 연평균 증가량</p></div>
  <Chart id="history" alt="2015~2025년 한국의 연간 전력소비량. 2020년 509.270 TWh, 2025년 549.417 TWh. 연평균 8.029 TWh 증가"/></div>
- <Bottom>전력 판매량을 소비 지표로 사용했습니다. 2020년 {num(d.demand.previousSales,3)} TWh에서 2025년 {num(d.demand.currentSales,3)} TWh로 늘었습니다.</Bottom></>
 }
 function Fuel(){
  return <><div className="pair compact"><div><small>2025년 총발전량의 <Count value={60} digits={1} suffix="%"/></small><strong className="orange"><Count value={375.06} digits={2}/><em> TWh</em></strong></div>
  <Chart id="fuel" alt="화석발전량 중 석탄 194.53, 가스 174.58, 석유 5.95TWh"/></div>
- <div className="strip"><span>총발전량　<b><Count value={624.66} digits={2}/> TWh</b></span><span>원전　<b><Count value={184.67} digits={2}/> TWh</b></span><span>재생　<b><Count value={64.93} digits={2}/> TWh</b></span></div>
- <Bottom>목표 연도에는 2025년 화석발전량 375.06 TWh와 그 이후 늘어난 소비량을 재생발전으로 채웁니다.</Bottom></>
+ <div className="strip"><span>총발전량　<b><Count value={624.66} digits={2}/> TWh</b></span><span>원전　<b><Count value={184.67} digits={2}/> TWh</b></span><span>재생　<b><Count value={64.93} digits={2}/> TWh</b></span></div></>
 }
 function Pikachu(){
  const powerGW=10
@@ -98,7 +94,7 @@ function Pikachu(){
  const boltsPerSec=annualBolts/(365*24*3600)
  const avgPowerGW=(m.fossil_TWh*1000)/8760
  const pikachuCount=Math.ceil(boltsPerSec)
- return <><div className="pikaLayout">
+ return <div className="pikaLayout">
   <article className="pikaVisual">
    <figure className="pikaMedia">
     <img className="pikaImg" src={pikaImg} alt="백만볼트 번개를 방출하는 피카츄 일러스트"/>
@@ -121,27 +117,23 @@ function Pikachu(){
    </article>
   </div>
  </div>
- <Bottom>1년은 365일(8,760시간 · 31,536,000초), 백만볼트 1회는 100만 V × 10,000 A = 10 GW를 1초간 방출하는 에너지(10 GJ)로 가정한 체감 환산입니다.</Bottom></>
 }
 function Region(){
- return <><Chart id="zones" alt={sorted('total').map(z=>z.zone+' 소비 '+num(z.total/1000,1)+' TWh, 재생발전 '+num(z.renew/1000,1)+' TWh, 소비 대비 '+num(z.ratio,1)+'%').join(', ')}/>
- <Bottom>전력은 경기권이 가장 많이 쓰고 재생에너지 발전량은 전라권이 가장 많습니다. 권역 간 전력 이동은 반영하지 않았습니다.</Bottom></>
+ return <Chart id="zones" alt={sorted('total').map(z=>z.zone+' 소비 '+num(z.total/1000,1)+' TWh, 재생발전 '+num(z.renew/1000,1)+' TWh, 소비 대비 '+num(z.ratio,1)+'%').join(', ')}/>
 }
 function Countries(){
- return <><Chart id="countries" alt="재생·화석·원전 비중 순으로 한국 10.4·60.0·29.6%, 중국 37.0·58.3·4.6%, 일본 23.6·67.3·9.1%"/>
- <Bottom>각국의 총발전량에서 재생에너지가 차지하는 비중은 한국이 10.4%로 세 나라 중 가장 낮습니다.</Bottom></>
+ return <Chart id="countries" alt="재생·화석·원전 비중 순으로 한국 10.4·60.0·29.6%, 중국 37.0·58.3·4.6%, 일본 23.6·67.3·9.1%"/>
 }
 function Trend({inspect}){
- return <><div className="pair"><div><Code id="trend"><p>2020~2025년 실적의 연평균 증가량</p></Code><button className="inspect" onClick={()=>inspect(0)}>전체 Python 코드 보기　C</button></div>
+ return <div className="pair"><div><Code id="trend"><p>2020~2025년 실적의 연평균 증가량</p></Code><button className="inspect" onClick={()=>inspect(0)}>전체 Python 코드 보기　C</button></div>
  <div><Chart id="trend" alt="한국 재생발전량은 2015년 15.2, 2020년 40.40, 2025년 64.93TWh"/><p className="formula">연평균 <b>+<Count value={m.TWh_per_year} digits={3}/> TWh</b></p></div></div>
- <Bottom>2020년 40.40 TWh에서 2025년 64.93 TWh로 늘었습니다. 이후에는 해마다 연평균 증가량만큼 늘어난다고 가정합니다.</Bottom></>
 }
 const views=[Cover,Framing,History,Fuel,Pikachu,Quiz,Region,Countries,Trend,...demandViews]
 
 export function Slide({index:i,active,open,reveal,step,revealStep,title,edit,inspect}){
  const View=views[i]
  const slide=useRef(null)
- useSlideCount(slide,active&&(i!==5||open)&&i!==views.length-1)
+ useSlideCount(slide,active&&(i!==5||open)&&i<views.length-2)
  return <section ref={slide} className={'slide s'+i+(active?' active':'')} aria-hidden={!active} inert={!active} aria-label={i+1+'장 '+title}>
  <header><span>{labels[i]}　 <i>/</i>　{source[i]}</span><span>{String(i+1).padStart(2,'0')}　/　{views.length}</span></header>
  <h1 key={String(edit&&active)} contentEditable={edit&&active} suppressContentEditableWarning spellCheck="false">{!i&&title===titles[0]&&!edit?<>한국은 언제<br/><span>화석발전을</span><br/>멈출 수 있을까?</>:title}</h1>

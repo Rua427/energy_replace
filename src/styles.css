@@ -12,7 +12,6 @@ h3{font-size:58px;letter-spacing:-.04em}
 strong{display:block;color:var(--mint);font-size:153px;letter-spacing:-.04em;font-weight:750;line-height:1.22}
 em{font-size:50px;font-style:normal;letter-spacing:-.04em}
 small,.headings{font-size:30px;color:var(--soft)}
-.bottom{position:absolute;bottom:78px;left:110px;right:110px;padding-top:29px;border-top:2px solid var(--line);font-size:31px;color:var(--soft)}
 .active h1,.active .pair,.active .framing,.active .history,.active .region,.active .mix,.active .target,.active .flow,.active .conclusion,.active .fuel,.active .growthLayout,.active .lab,.active .pikaLayout{animation:enter .45s both}
 @keyframes enter{from{opacity:0;transform:translateY(16px)}}
 .cover{position:absolute;inset:0;z-index:-1}
@@ -92,7 +91,6 @@ tr>:first-child{text-align:left}
 .amount{font-size:35px;height:76px}
 .cost p{font-size:29px;color:var(--soft);margin-top:25px}
 .cost p b{font-size:36px}
-.bottom{font-size:29px}
 .active .chart{animation:enter .48s both}
 @media print{.chart{animation:none!important}}
 .inspect{color:var(--mint);font-size:27px;border:2px solid #517e80;border-radius:10px;padding:13px 21px;margin-top:24px}
