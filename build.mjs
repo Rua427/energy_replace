@@ -7,9 +7,9 @@ const condaPython='/opt/homebrew/Caskroom/miniconda/base/envs/ds-2026-02/bin/pyt
 const py=process.env.PYTHON || (existsSync(condaPython)?condaPython:'python3')
 const data=JSON.parse(execFileSync(py,['-B','check_demand.py'],{encoding:'utf8'}))
 const notes=read('발표대본.md','utf8').split(/^## /m).slice(1).map(s=>s.trim().split(/\n\n+/))
-if(notes.length!==14) throw Error('대본은 14장이어야 합니다.')
+if(notes.length!==15) throw Error('대본은 15장이어야 합니다.')
 const bundle=await build({entryPoints:['src/main.jsx'],bundle:true,minify:true,write:false,
- loader:{'.woff2':'dataurl','.webp':'dataurl'},define:{'process.env.NODE_ENV':'"production"'},
+ loader:{'.woff2':'dataurl','.webp':'dataurl','.gif':'dataurl'},define:{'process.env.NODE_ENV':'"production"'},
  plugins:[{name:'data',setup(b){
  b.onResolve({filter:/^deck-input$/},()=>({path:'deck-input',namespace:'deck'}))
  b.onLoad({filter:/.*/,namespace:'deck'},()=>({contents:JSON.stringify({data,notes}),loader:'json'}))

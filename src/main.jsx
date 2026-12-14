@@ -14,14 +14,15 @@ const fit=()=>{
  const scale=Math.min(innerWidth/1920,innerHeight/1080)
  return `translate(${(innerWidth-1920*scale)/2}px,${(innerHeight-1080*scale)/2}px) scale(${scale})`
 }
-const titleKey='energy-consumption-14-titles'
+const quizIndex=5
+const titleKey='energy-consumption-15-pika-titles'
 const getTitles=()=>{
  try{
   const current=JSON.parse(localStorage.getItem(titleKey))
   if(Array.isArray(current)&&current.length===titles.length)return current
-  for(const key of ['energy-consumption-15-titles','energy-demand-22-titles','energy-wind-15-titles','energy-wind-14-titles','energy-mix-12-final-titles','energy-mix-17-titles']){
+  for(const key of ['energy-consumption-14-titles','energy-consumption-15-titles','energy-demand-22-titles','energy-wind-15-titles','energy-wind-14-titles','energy-mix-12-final-titles','energy-mix-17-titles']){
    const previous=JSON.parse(localStorage.getItem(key))
-   if(Array.isArray(previous)&&previous.length>=8)return [...previous.slice(0,8),...titles.slice(8)]
+   if(Array.isArray(previous)&&previous.length>=8)return [...previous.slice(0,4),titles[4],...previous.slice(4,8),...titles.slice(9)]
   }
  }catch{}
  return titles
@@ -32,7 +33,7 @@ function Notes({popup,index,next,prev,open,step,headings}){
  const [heading,...lines]=notes[index]
  useEffect(()=>{popup.scrollTo(0,0);popup.document.body.scrollTop=0},[index,popup])
  return createPortal(<article className="notes">
-  <nav><button onClick={prev} disabled={!index}>← 이전</button><b>{heading}</b><button onClick={next} disabled={index===last&&step>=3}>{index===4&&!open?'정답 공개':index===last&&step<3?`${[2100,2200,2300][step]}년 공개`:'다음'} →</button></nav>
+  <nav><button onClick={prev} disabled={!index}>← 이전</button><b>{heading}</b><button onClick={next} disabled={index===last&&step>=3}>{index===quizIndex&&!open?'정답 공개':index===last&&step<3?`${[2100,2200,2300][step]}년 공개`:'다음'} →</button></nav>
   <h2>{headings[index]}</h2>{lines.map((p,i)=>p.startsWith('>')?<aside key={i}>{p.slice(2)}</aside>:<p key={i}>{p}</p>)}
   {index<last&&<aside>다음 장　{headings[index+1]}</aside>}</article>,popup.document.body)
 }
@@ -44,9 +45,9 @@ function App(){
  const touch=useRef(null),timer=useRef(null)
  const finalSteps=3
  const move=i=>{if(edit)return; i=clamp(i);if(i!==index)location.hash=String(i+1)}
- const analysisPage=index>=11?1:0
- const next=()=>index===4&&!open?setOpen(true):index===last&&step<finalSteps?setStep(s=>Math.min(finalSteps,s+1)):move(index+1)
- const prev=()=>index===4&&open?setOpen(false):index===last&&step>0?setStep(s=>Math.max(0,s-1)):move(index-1)
+ const analysisPage=index>=12?1:0
+ const next=()=>index===quizIndex&&!open?setOpen(true):index===last&&step<finalSteps?setStep(s=>Math.min(finalSteps,s+1)):move(index+1)
+ const prev=()=>index===quizIndex&&open?setOpen(false):index===last&&step>0?setStep(s=>Math.max(0,s-1)):move(index-1)
  const wake=()=>{visible(true);clearTimeout(timer.current);timer.current=setTimeout(()=>visible(false),2900)}
  const tell=s=>{notify(s);setTimeout(()=>notify(''),3500)}
  const present=()=>{
@@ -102,11 +103,11 @@ function App(){
  return <div className="deck-viewport" onTouchStart={e=>{touch.current=e.touches[0].clientX}}
  onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-touch.current;if(edit)return;if(Math.abs(dx)>48)dx<0?next():prev();else wake()}}>
   <main className="deck-stage" style={{transform}}>{headings.map((title,i)=><Slide key={i} index={i} title={title} inspect={inspect} active={i===index} open={open} reveal={()=>setOpen(true)} step={step} revealStep={()=>setStep(s=>Math.min(finalSteps,s+1))} edit={edit}/>)}</main>
-  <span className="sr" aria-live="polite">{index+1} / {titles.length}　{headings[index]} {index===4&&open?'총소비량은 경기권, 1인당은 충청권이 1위입니다.':''}{index===last&&step>0?['2100년에는 2경 6,459조원...','2200년에는 136경 7,527조원...?','2300년에는 5,079경 4,188조원?????'][step-1]:''}</span>
+  <span className="sr" aria-live="polite">{index+1} / {titles.length}　{headings[index]} {index===quizIndex&&open?'총소비량은 경기권, 1인당은 충청권이 1위입니다.':''}{index===last&&step>0?['2100년에는 2경 6,459조원...','2200년에는 136경 7,527조원...?','2300년에는 5,079경 4,188조원?????'][step-1]:''}</span>
   <nav aria-label="발표 조작" className={'controls '+(show||edit?'show':'')}>
    {edit?<button onClick={save}>제목 저장　⌘ / Ctrl + S</button>:<>
     <button onClick={prev} disabled={index===0} aria-label="이전 장">←</button>
-    <button onClick={next} disabled={index===last&&step>=finalSteps} aria-label={index===4&&!open?'퀴즈 정답 공개':index===last&&step<finalSteps?`${[2100,2200,2300][step]}년 비용 공개`:'다음 장'}>→</button>
+    <button onClick={next} disabled={index===last&&step>=finalSteps} aria-label={index===quizIndex&&!open?'퀴즈 정답 공개':index===last&&step<finalSteps?`${[2100,2200,2300][step]}년 비용 공개`:'다음 장'}>→</button>
     <button onClick={()=>inspect(analysisPage)}>분석 <kbd>C</kbd></button><button onClick={present}>대본 <kbd>P</kbd></button><button onClick={full}>전체 화면 <kbd>F</kbd></button>
    </>}
   </nav>

@@ -1,6 +1,7 @@
 import {demandViews,demandTitles,demandLabels,demandSources} from './Demand.jsx'
 import React,{useRef} from 'react'
 import {Count,num,useSlideCount} from './Motion.jsx'
+import pikaImg from '../assets/pika-2x.webp'
 import {data as d} from 'deck-input'
 const {metrics:m}=d
 const sorted=k=>[...d.zones].sort((a,b)=>b[k]-a[k])
@@ -10,14 +11,15 @@ export const titles=[
  '왜 화석발전을 재생에너지로 바꿔야 할까?',
  '한국은 전기를 얼마나 쓸까?',
  '대체할 화석발전량은 얼마나 될까?',
+ '375.06 TWh, 피카츄 백만볼트로 몇 번일까?',
  '전력 소비량 1위, 1인당으로 봐도 같을까?',
  '전기를 많이 쓰는 곳에서 많이 만들까?',
  '한·중·일의 발전 구성은 어떻게 다를까?',
  '재생발전량은 매년 얼마나 늘었을까?',
  ...demandTitles
 ]
-const labels=['한국의 전력 전환','전환 배경과 가정','전국 전력 소비','화석발전 실적','권역별 퀴즈','지역별 수급','국제 비교','발전량 증가 추세',...demandLabels]
-const source=['재생에너지 데이터 분석','2024 GIR  /  2025 OWID','2015–2025  /  KEEI · 한국전력','2025  /  OWID','2024  /  소비 잠정치','2024  /  지역에너지통계연보','2025  /  OWID','2015–2025  /  OWID',...demandSources]
+const labels=['한국의 전력 전환','전환 배경과 가정','전국 전력 소비','화석발전 실적','화석발전량 체감','권역별 퀴즈','지역별 수급','국제 비교','발전량 증가 추세',...demandLabels]
+const source=['재생에너지 데이터 분석','2024 GIR  /  2025 OWID','2015–2025  /  KEEI · 한국전력','2025  /  OWID','100만 V · 10,000 A · 1회 1초 가정','2024  /  소비 잠정치','2024  /  지역에너지통계연보','2025  /  OWID','2015–2025  /  OWID',...demandSources]
 function Bottom({children}){return <div className="bottom">{children}</div>}
 function Chart({id,alt}){
  return <div className={'chart '+id+'Chart'} role="img" aria-label={alt} dangerouslySetInnerHTML={{__html:d.charts[id]}}/>
@@ -89,6 +91,38 @@ function Fuel(){
  <div className="strip"><span>총발전량　<b><Count value={624.66} digits={2}/> TWh</b></span><span>원전　<b><Count value={184.67} digits={2}/> TWh</b></span><span>재생　<b><Count value={64.93} digits={2}/> TWh</b></span></div>
  <Bottom>목표 연도에는 2025년 화석발전량 375.06 TWh와 그 이후 늘어난 소비량을 재생발전으로 채웁니다.</Bottom></>
 }
+function Pikachu(){
+ const powerGW=10
+ const energyMWh=(1_000_000*10_000)/3600/1e6
+ const annualBolts=Math.round((m.fossil_TWh*1e12*3600)/1e10)
+ const boltsPerSec=annualBolts/(365*24*3600)
+ const avgPowerGW=(m.fossil_TWh*1000)/8760
+ const pikachuCount=Math.ceil(boltsPerSec)
+ return <><div className="pikaLayout">
+  <article className="pikaVisual">
+   <figure className="pikaMedia">
+    <img className="pikaImg" src={pikaImg} alt="백만볼트 번개를 방출하는 피카츄 일러스트"/>
+   </figure>
+   <small className="pikaTag">백만볼트 1회 (1초) 환산 기준</small>
+   <div className="pikaRow"><span>1회 출력 (100만 V × 10,000 A)</span><b><Count value={powerGW}/> GW</b></div>
+   <div className="pikaRow"><span>1회 에너지 (1초 방출)</span><b><Count value={energyMWh} digits={2}/> MWh</b></div>
+   <div className="pikaRow"><span>화석발전 연평균 출력</span><b className="orange"><Count value={avgPowerGW} digits={2}/> GW</b></div>
+  </article>
+  <div className="pikaStats">
+   <article className="pikaCard annual">
+    <small>1년 동안 필요한 백만볼트</small>
+    <strong className="pikaYellow"><Count value={annualBolts}/><em>회</em></strong>
+    <p>약 <b>1억 3,502만 번</b> · <Count value={m.fossil_TWh} digits={2}/> TWh를 모두 채우는 횟수</p>
+   </article>
+   <article className="pikaCard perSec">
+    <small>1년 내내 쉬지 않고 쓴다면</small>
+    <strong className="orange">초당 <Count value={boltsPerSec} digits={2}/><em>회</em></strong>
+    <p>1회 1초 기준, 피카츄 <b><Count value={pikachuCount}/>마리</b>가 365일 24시간 동시에 쏴야 하는 양입니다.</p>
+   </article>
+  </div>
+ </div>
+ <Bottom>1년은 365일(8,760시간 · 31,536,000초), 백만볼트 1회는 100만 V × 10,000 A = 10 GW를 1초간 방출하는 에너지(10 GJ)로 가정한 체감 환산입니다.</Bottom></>
+}
 function Region(){
  return <><Chart id="zones" alt={sorted('total').map(z=>z.zone+' 소비 '+num(z.total/1000,1)+' TWh, 재생발전 '+num(z.renew/1000,1)+' TWh, 소비 대비 '+num(z.ratio,1)+'%').join(', ')}/>
  <Bottom>전력은 경기권이 가장 많이 쓰고 재생에너지 발전량은 전라권이 가장 많습니다. 권역 간 전력 이동은 반영하지 않았습니다.</Bottom></>
@@ -102,12 +136,12 @@ function Trend({inspect}){
  <div><Chart id="trend" alt="한국 재생발전량은 2015년 15.2, 2020년 40.40, 2025년 64.93TWh"/><p className="formula">연평균 <b>+<Count value={m.TWh_per_year} digits={3}/> TWh</b></p></div></div>
  <Bottom>2020년 40.40 TWh에서 2025년 64.93 TWh로 늘었습니다. 이후에는 해마다 연평균 증가량만큼 늘어난다고 가정합니다.</Bottom></>
 }
-const views=[Cover,Framing,History,Fuel,Quiz,Region,Countries,Trend,...demandViews]
+const views=[Cover,Framing,History,Fuel,Pikachu,Quiz,Region,Countries,Trend,...demandViews]
 
 export function Slide({index:i,active,open,reveal,step,revealStep,title,edit,inspect}){
  const View=views[i]
  const slide=useRef(null)
- useSlideCount(slide,active&&(i!==4||open)&&i!==views.length-1)
+ useSlideCount(slide,active&&(i!==5||open)&&i!==views.length-1)
  return <section ref={slide} className={'slide s'+i+(active?' active':'')} aria-hidden={!active} inert={!active} aria-label={i+1+'장 '+title}>
  <header><span>{labels[i]}　 <i>/</i>　{source[i]}</span><span>{String(i+1).padStart(2,'0')}　/　{views.length}</span></header>
  <h1 key={String(edit&&active)} contentEditable={edit&&active} suppressContentEditableWarning spellCheck="false">{!i&&title===titles[0]&&!edit?<>한국은 언제<br/><span>화석발전을</span><br/>멈출 수 있을까?</>:title}</h1>
