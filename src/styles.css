@@ -343,3 +343,8 @@ tr>:first-child{text-align:left}
 @media(prefers-reduced-motion:reduce){
  .phoneCard,.active .phoneAura,.active .phonePulse,.active .phoneFill,.active .phoneBolt,.active .phoneCableFlow,.active .phoneSpark{animation:none!important}
 }
+
+.framingCard .ghgCode{font-size:15px;line-height:1.45;color:var(--mint);margin-top:12px;letter-spacing:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.s5 .codeBox pre,.s8 .codeBox pre{line-height:1.44;margin-top:18px;letter-spacing:0}
+.s5 .codeBox p{font-size:24px}
+.s2 header{font-size:24px}

@@ -37,3 +37,7 @@ assert.ok(mainJs.includes('화석연료 발전은 탄소배출의 핵심 원인'
 assert.ok(mainJs.includes('재생에너지 발전량을 훨씬 더 많이 증설해야 함'))
 assert.ok(!/물가와 임금 상승분을 더하면 비용이 얼마나 늘까\?|전량 대체를 목표로 하면 얼마가 들까\?/.test(mainJs))
 console.log('17 slides, three target schedules and packaged presentation verified')
+for (const csv of ['owid','B_region','A_power','sales_2025','generation_TWh',
+ 'assumptions','cost_2024','C_renewable_forecast','C_storage_plan','cpi','wage','labor_2024']) {
+ assert.ok(mainJs.includes(csv+'.csv'), 'Missing CSV input: '+csv)
+}

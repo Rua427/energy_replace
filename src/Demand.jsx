@@ -40,15 +40,32 @@ function GrowthChart({inspect}){
  </div>
 }
 
+function Listing({source}){
+ return <pre><code>{source.trim().split(/("[^"]*"|\b(?:for|in|print|sum|annual_cost|price_schedule|from|import|def|return|assert|read_csv|query|set_index|concat)\b|\b\d+(?:\.\d+)?\b)/g).map((s,i)=><span key={i} style={{color:i%2===0?'inherit':s.startsWith('"')?'var(--mint)':/^\d/.test(s)?'var(--sun)':'#9bc9ff'}}>{s}</span>)}</code></pre>
+}
+
 function PythonCell({id,inspect,page=0,children}){
  const {source,number,output}=cells[id]
- return <div className="lab">
+ const prior={growth:'setup',pace:'timing',cost:'params'}[id]
+ const prefix=prior?cells[prior].source:[data.codes.indices,data.codes.factors].join('\n')
+ const split=id==='cost'
+ const result=<>
+  <div className="labFile"><b>In [{number}]</b> demand.ipynb <span>Python 3</span></div>
+  <Listing source={source}/>
+  <pre className="cellOut" aria-label="실행 결과">{output}</pre>
+ </>
+ return <div className={'lab lab-'+id}>
   <div className="cell">
-   <div className="labFile"><b>In [{number}]</b> demand.ipynb <span>Python 3</span></div>
-   <pre><code>{source.split(/("[^"]*"|\b(?:for|in|print|sum|annual_cost|price_schedule)\b|\b\d+(?:\.\d+)?\b)/g).map((s,i)=><span key={i} style={{color:i%2===0?'inherit':s.startsWith('"')?'var(--mint)':/^\d/.test(s)?'var(--sun)':'#9bc9ff'}}>{s}</span>)}</code></pre>
-   <pre className="cellOut" aria-label="실행 결과">{output}</pre>
+   <div className="labFile"><b>{prior?'In ['+cells[prior].number+']':'Python'}</b>
+    {prior?'demand.ipynb':'nominal.py 발췌'}
+    <span>{{growth:'판매량·발전량 불러오기',pace:'연도별 증가량 비교',cost:'설비 용량과 연간 비용',nominal:'물가·임금 지수 계산'}[id]}</span>
+   </div>
+   <Listing source={prefix}/>
+   {!split&&result}
   </div>
-  <div className="labStory">{children}
+  <div className="labStory">
+   {split&&<div className="cell">{result}</div>}
+   {children}
    <button className="inspect" onClick={()=>inspect(page)}>전체 코드와 실행 결과　C</button>
   </div>
  </div>
@@ -295,6 +312,7 @@ export function DemandDetail({pricing}){
   <p>한국의 전력소비 지표로 판매전력량을 사용했습니다. 2020년은 지역에너지통계연보, 2025년은 <a href="https://www.kepco.co.kr/home/customer/library/electricity-statistics/kepco-stats/boardList.do" target="_blank" rel="noreferrer">한국전력통계</a>입니다. 화석 및 재생 발전량은 <a href="https://github.com/owid/energy-data" target="_blank" rel="noreferrer">OWID</a>의 한국 자료입니다.</p>
   <p>2025년 화석발전량 375.06 TWh를 대체할 기준량으로 두고, 2025년 이후 소비량의 증가분을 TWh 그대로 더했습니다. 원전과 기존 재생발전량은 유지합니다.</p>
  </>}
+ {pricing&&<details><summary>nominal.py · CSV 입력과 연도별 지수</summary><Listing source={data.codes.indices+'\n\n'+data.codes.factors}/></details>}
  {ids.map(key=>{const c=cells[key];return <details key={key} open={['growth','timing','nominal','pace'].includes(key)}>
  <summary>In [{c.number}]　{names[key]}</summary><pre><code>{c.source}</code></pre>{c.output&&<pre className="accent">{c.output}</pre>}</details>})}
  </>

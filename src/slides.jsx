@@ -19,7 +19,7 @@ export const titles=[
  ...demandTitles
 ]
 const labels=['한국의 전력 전환','전환 배경과 가정','전국 전력 소비','화석발전 실적','화석발전량 체감','권역별 퀴즈','지역별 수급','국제 비교','발전량 증가 추세',...demandLabels]
-const source=['재생에너지 데이터 분석','2024 GIR  /  2025 OWID','2020–2025 KEEI · 한국전력  /  스마트폰 5,000 mAh (19.25 Wh) 기준','2025  /  OWID','100만 V · 10,000 A · 1회 1초 가정','2024  /  소비 잠정치','2024  /  지역에너지통계연보','2025  /  OWID','2015–2025  /  OWID',...demandSources]
+const source=['재생에너지 데이터 분석','2024 GIR  /  2025 OWID · data/v2/raw/owid.csv','2020–2025 KEEI · 한국전력 · A_power.csv + sales_2025.csv  /  스마트폰 5,000 mAh (19.25 Wh) 기준','2025  /  OWID · generation_TWh.csv','100만 V · 10,000 A · 1회 1초 가정','2024  /  소비 잠정치','2024  /  지역에너지통계연보 · B_region.csv','2025  /  OWID · generation_TWh.csv','2015–2025  /  OWID · generation_TWh.csv',...demandSources]
 function Chart({id,alt}){
  return <div className={'chart '+id+'Chart'} role="img" aria-label={alt} dangerouslySetInnerHTML={{__html:d.charts[id]}}/>
 }
@@ -46,6 +46,7 @@ function Framing(){
    <strong className="orange"><Count value={31.6} digits={1} suffix="%"/><em> 전환 부문 비중</em></strong>
    <div className="framingRow"><span>전력 생산 온실가스 배출량 (2025년)</span><b className="orange"><Count value={m.ghg_mt} digits={2}/>백만 톤</b></div>
    <div className="framingRow"><span>총발전량 중 화석발전 비중</span><b className="orange"><Count value={m.fossil_share} digits={1} suffix="%"/> · <Count value={m.fossil_TWh} digits={2}/> TWh</b></div>
+   <pre className="ghgCode"><code>{d.codes.ghg}</code></pre>
   </article>
   <span className="framingArrow" aria-hidden="true">→</span>
   <article className="framingCard solution">
@@ -60,8 +61,10 @@ function Framing(){
 
 // === Python and chart components ===
 function Code({id,children}){
- const code=id==='trend'?d.demand.cells.growth.source:d.codes[id], size=Math.min(32,Math.floor(1190/Math.max(...code.split('\n').map(l=>l.length))))
- return <div className="codeBox"><div className="file"><b>Python</b>　{id==='trend'?'demand.ipynb':'권역 합산'}</div>
+ const {setup,growth}=d.demand.cells
+ const code=id==='trend'?[setup.source.split('\n').filter(line=>/^(data |v2 |kr |green )/.test(line)).join('\n').replace('.query(', ' \\\n    .query('),growth.source.split('\n')[1]].join('\n'):d.codes[id].trim()
+ const size=id==='trend'?21:24
+ return <div className="codeBox"><div className="file"><b>Python</b>　{id==='trend'?'demand.ipynb':'check_demand.py'}</div>
  <pre style={{fontSize:size}}><code>{code.split(/("[^"]*"|\b(?:for|in|and|from|import)\b|\b\d[\d_]*\b|\b\w+(?=\())/g).map((s,i)=>
  <span key={i} style={{color:i%2===0?paper:s.startsWith('"')?mint:/^\d/.test(s)?sun:blue}}>{s}</span>)}</code></pre>{children}</div>
 }
@@ -72,7 +75,7 @@ function Rank({field,label}){
 
 function Quiz({open,reveal}){
  return <>{!open&&<div className="question"><div><small>총 전력 소비량 1위</small><strong>경기권</strong></div><span>→</span><div><small>1인당 소비량 1위</small><strong>어느 권역?</strong></div><button onClick={reveal}>정답 공개　→</button></div>}
- <div className={'pair answer '+(open?'':'hidden')}><Code id="zones"><p>17개 시도 → 6개 권역</p></Code><div className="ranks"><Rank field="total" label="총소비량 (GWh)"/><Rank field="per" label="1인당 (kWh)"/></div></div></>
+ <div className={'pair answer '+(open?'':'hidden')}><Code id="zones"><p>17개 시도를 6개 권역으로 묶어 각각 정렬</p></Code><div className="ranks"><Rank field="total" label="총소비량 (GWh)"/><Rank field="per" label="1인당 (kWh)"/></div></div></>
 }
 
 function PhoneGraphic(){

@@ -59,17 +59,34 @@ zone_code = dedent("""\
     total = g.consumption_GWh.sum()
     people = g.population.sum()
     per = total * 1_000_000 / people
+    zone_renew = g.renewable_GWh.sum()
+    ratio = 100 * zone_renew / total
+    by_total = total.sort_values(ascending=False)
+    by_person = per.sort_values(ascending=False)
     """)
 exec(zone_code, scope)
-zone_renew = scope["g"].renewable_GWh.sum()
+zone_renew = scope["zone_renew"]
 zones = pd.DataFrame(dict(total=scope["total"], per=scope["per"], renew=zone_renew,
-                          ratio=100 * zone_renew / scope["total"])).reset_index()
+                          ratio=scope["ratio"])).reset_index()
 base = scope["base"]
 prices = scope["prices"]
-ghg = pd.read_csv(out / "raw" / "owid.csv", usecols=["iso_code", "year", "greenhouse_gas_emissions"])
-ghg_mt = ghg.query("iso_code == 'KOR' and year == 2025").greenhouse_gas_emissions.iloc[0]
+ghg_code = """cols = ["iso_code", "year", "greenhouse_gas_emissions"]
+ghg = pd.read_csv(out / "raw" / "owid.csv", usecols=cols)
+korea = ghg.query("iso_code == 'KOR' and year == 2025")
+ghg_mt = korea.greenhouse_gas_emissions.iloc[0]"""
+scope["out"] = out
+exec(ghg_code, scope)
+ghg_mt = scope["ghg_mt"]
+module = Path("nominal.py").read_text()
+def excerpt(first, last):
+    start = module.index(first)
+    end = module.index(last, start) + len(last)
+    return dedent(module[start:end]).strip()
+
+indices = excerpt("DATA = Path", '["value"]')
+factors = excerpt("    def annual_rate", "wage_index = factor(wage, 2020)")
 print(json.dumps(dict(
-    codes=dict(zones=zone_code), zones=zones.to_dict("records"), charts=charts,
+    codes=dict(zones=zone_code, ghg=ghg_code, indices=indices, factors=factors), zones=zones.to_dict("records"), charts=charts,
     metrics=dict(ghg_mt=ghg_mt, fossil_TWh=scope["fossil"], fossil_share=100*scope["fossil"]/base.electricity_generation,
                  TWh_per_year=scope["renew"]),
     demand=dict(cells=cells, rows=scope["summary"].reset_index().to_dict("records"), sales=scope["sales_step"],

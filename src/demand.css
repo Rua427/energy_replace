@@ -130,3 +130,20 @@
 @media(prefers-reduced-motion:reduce){
  .conclusionWrap,.conclusionTier{animation:none!important}
 }
+
+/* Keep the notebook input, calculation and output visible together. */
+.lab{height:670px;gap:48px;grid-template-columns:1040px 1fr}
+.lab .cell{padding:16px 22px;min-width:0}
+.lab .labFile{font:500 19px Jet,'Noto Sans KR Variable',sans-serif;gap:16px}
+.lab .labFile span{font-size:18px}
+.lab pre+.labFile{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.lab .cell pre{font-size:17px;line-height:1.21;margin-top:8px;letter-spacing:0}
+.lab-pace .cell pre{font-size:20px}
+.lab .cell .cellOut{font-size:20px;padding-top:8px;line-height:1.25}
+.lab-cost .cell pre{font-size:16px;line-height:1.22}
+.lab-cost .labStory .cell{margin-bottom:14px}
+.lab-cost .labStory small{font-size:23px}
+.lab-cost .labStory strong{font-size:54px;margin:0}
+.lab-cost .labStory p{font-size:24px;margin:6px 0;line-height:1.35}
+.lab-cost .labStory .inspect{font-size:22px;padding:9px 14px}
+.lab-cost .labStory .labFile b{color:var(--mint)}
