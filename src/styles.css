@@ -312,3 +312,34 @@ tr>:first-child{text-align:left}
 .pikaCard em{font-size:44px;margin-left:8px;color:var(--paper);font-weight:650}
 .pikaCard p{font-size:28px;line-height:1.45;color:var(--soft)}
 .pikaCard p b{color:var(--paper)}
+
+/* Smartphone charge comparison */
+.active .phoneCard{animation:enter .48s both}
+.phoneCard{background:#041f27;border-left:5px solid var(--mint);padding:36px 44px;display:grid;grid-template-columns:310px 1fr;gap:44px;align-items:center;min-width:0}
+.phoneMedia{width:100%;height:440px;display:grid;place-items:center;border-radius:12px;background:radial-gradient(circle at 50% 48%,#104657 0%,#05222d 76%);border:1px solid rgba(130,241,200,.28);overflow:hidden}
+.phoneSvg{width:270px;height:360px;display:block}
+.phoneStats{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.phoneTag{display:block;font-size:32px;font-weight:650;color:var(--mint)}
+.phoneCount{font-size:76px;line-height:1.15;margin-top:16px;white-space:nowrap;color:#f9ef99}
+.phoneCount em{font-size:42px;margin-left:10px;color:var(--paper);font-weight:650}
+.active .phoneAura{transform-box:fill-box;transform-origin:50% 50%;animation:phoneAura 4.5s ease-in-out infinite}
+.active .phonePulse{transform-box:fill-box;transform-origin:50% 50%;animation:phonePulse 2.8s ease-out infinite}
+.active .phoneFill{transform-box:fill-box;transform-origin:50% 100%;animation:phoneCharge 3.2s cubic-bezier(.22,1,.36,1) infinite}
+.active .phoneBolt{transform-box:fill-box;transform-origin:50% 50%;animation:phoneBolt 1.8s ease-in-out infinite}
+.active .phoneCableFlow{animation:phoneCable 1.4s linear infinite}
+.active .phoneSpark{transform-box:fill-box;transform-origin:50% 50%;animation:phoneSpark 3.4s ease-in-out infinite}
+.active .phoneSpark.s2{animation-delay:.8s}
+.active .phoneSpark.s3{animation-delay:1.6s}
+.active .phoneSpark.s4{animation-delay:2.3s}
+@keyframes phoneAura{0%,100%{opacity:.78;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes phonePulse{0%{opacity:.45;transform:scale(.97)}70%,100%{opacity:0;transform:scale(1.06)}}
+@keyframes phoneCharge{0%{transform:scaleY(.16)}65%,100%{transform:scaleY(1)}}
+@keyframes phoneBolt{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.09);opacity:1}}
+@keyframes phoneCable{from{stroke-dashoffset:28}to{stroke-dashoffset:0}}
+@keyframes phoneSpark{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+@media print{
+ .phoneCard,.phoneAura,.phonePulse,.phoneFill,.phoneBolt,.phoneCableFlow,.phoneSpark{animation:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .phoneCard,.active .phoneAura,.active .phonePulse,.active .phoneFill,.active .phoneBolt,.active .phoneCableFlow,.active .phoneSpark{animation:none!important}
+}

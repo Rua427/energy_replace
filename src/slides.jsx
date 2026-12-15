@@ -19,7 +19,7 @@ export const titles=[
  ...demandTitles
 ]
 const labels=['한국의 전력 전환','전환 배경과 가정','전국 전력 소비','화석발전 실적','화석발전량 체감','권역별 퀴즈','지역별 수급','국제 비교','발전량 증가 추세',...demandLabels]
-const source=['재생에너지 데이터 분석','2024 GIR  /  2025 OWID','2015–2025  /  KEEI · 한국전력','2025  /  OWID','100만 V · 10,000 A · 1회 1초 가정','2024  /  소비 잠정치','2024  /  지역에너지통계연보','2025  /  OWID','2015–2025  /  OWID',...demandSources]
+const source=['재생에너지 데이터 분석','2024 GIR  /  2025 OWID','2020–2025 KEEI · 한국전력  /  스마트폰 5,000 mAh (19.25 Wh) 기준','2025  /  OWID','100만 V · 10,000 A · 1회 1초 가정','2024  /  소비 잠정치','2024  /  지역에너지통계연보','2025  /  OWID','2015–2025  /  OWID',...demandSources]
 function Chart({id,alt}){
  return <div className={'chart '+id+'Chart'} role="img" aria-label={alt} dangerouslySetInnerHTML={{__html:d.charts[id]}}/>
 }
@@ -75,12 +75,89 @@ function Quiz({open,reveal}){
  <div className={'pair answer '+(open?'':'hidden')}><Code id="zones"><p>17개 시도 → 6개 권역</p></Code><div className="ranks"><Rank field="total" label="총소비량 (GWh)"/><Rank field="per" label="1인당 (kWh)"/></div></div></>
 }
 
+function PhoneGraphic(){
+ return <svg className="phoneSvg" viewBox="0 0 300 400" role="img" aria-label="충전 중인 일반 스마트폰 벡터 일러스트">
+  <defs>
+   <radialGradient id="phoneAuraGrad" cx="50%" cy="48%" r="50%">
+    <stop offset="48%" stopColor="#82f1c8" stopOpacity=".28"/>
+    <stop offset="80%" stopColor="#82f1c8" stopOpacity=".08"/>
+    <stop offset="100%" stopColor="#082933" stopOpacity="0"/>
+   </radialGradient>
+   <linearGradient id="phoneFrameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stopColor="#356875"/>
+    <stop offset="50%" stopColor="#1b434f"/>
+    <stop offset="100%" stopColor="#2c5c69"/>
+   </linearGradient>
+   <linearGradient id="phoneScreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stopColor="#082e39"/>
+    <stop offset="100%" stopColor="#031820"/>
+   </linearGradient>
+   <linearGradient id="phoneFillGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+    <stop offset="0%" stopColor="#2dc79b"/>
+    <stop offset="55%" stopColor="#82f1c8"/>
+    <stop offset="100%" stopColor="#f9ef99"/>
+   </linearGradient>
+   <linearGradient id="phoneBoltGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stopColor="#fff9b8"/>
+    <stop offset="55%" stopColor="#f9ef99"/>
+    <stop offset="100%" stopColor="#ffb17b"/>
+   </linearGradient>
+   <clipPath id="phoneBarClip"><rect x="112" y="107" width="76" height="120" rx="8"/></clipPath>
+  </defs>
+  <circle className="phoneAura" cx="150" cy="182" r="134" fill="url(#phoneAuraGrad)"/>
+  <rect className="phonePulse" x="58" y="30" width="184" height="302" rx="38" fill="none" stroke="#82f1c8" strokeWidth="1.5" strokeOpacity=".34"/>
+  <g className="phoneSparks">
+   <circle className="phoneSpark s1" cx="42" cy="84" r="3" fill="#f9ef99"/>
+   <circle className="phoneSpark s2" cx="258" cy="100" r="2.7" fill="#82f1c8"/>
+   <circle className="phoneSpark s3" cx="44" cy="264" r="2.6" fill="#82f1c8"/>
+   <circle className="phoneSpark s4" cx="256" cy="252" r="3.2" fill="#ffb17b"/>
+  </g>
+  <rect x="72" y="42" width="156" height="278" rx="28" fill="url(#phoneFrameGrad)" stroke="#82f1c8" strokeOpacity=".58" strokeWidth="1.8"/>
+  <rect x="228" y="96" width="4" height="34" rx="2" fill="#82f1c8" opacity=".6"/>
+  <rect x="228" y="140" width="4" height="22" rx="2" fill="#b6cfcf" opacity=".55"/>
+  <rect x="82" y="54" width="136" height="254" rx="20" fill="url(#phoneScreenGrad)" stroke="#235461" strokeWidth="1.5"/>
+  <rect x="132" y="63" width="36" height="4" rx="2" fill="#235461"/>
+  <circle cx="177" cy="65" r="3" fill="#021116" stroke="#395961" strokeWidth="1"/>
+  <rect x="136" y="92" width="28" height="7" rx="3.5" fill="#82f1c8" opacity=".88"/>
+  <rect x="106" y="101" width="88" height="132" rx="13" fill="#041c24" stroke="#82f1c8" strokeWidth="2.5" strokeOpacity=".85"/>
+  <g clipPath="url(#phoneBarClip)">
+   <rect x="112" y="107" width="76" height="120" fill="#082d38"/>
+   <rect className="phoneFill" x="112" y="107" width="76" height="120" fill="url(#phoneFillGrad)"/>
+   <g stroke="#041c24" strokeWidth="3">
+    <line x1="112" y1="131" x2="188" y2="131"/>
+    <line x1="112" y1="155" x2="188" y2="155"/>
+    <line x1="112" y1="179" x2="188" y2="179"/>
+    <line x1="112" y1="203" x2="188" y2="203"/>
+   </g>
+  </g>
+  <path className="phoneBolt" d="M155 135L134 170h16l-6 28 23-35h-16l4-28z" fill="url(#phoneBoltGrad)" stroke="#041c24" strokeWidth="2" strokeLinejoin="round"/>
+  <text x="150" y="266" textAnchor="middle" fill="#f9ef99" fontSize="18" fontFamily="Jet, monospace" fontWeight="700">100%</text>
+  <rect x="128" y="294" width="44" height="4" rx="2" fill="#6ab5a8" opacity=".55"/>
+  <rect x="139" y="320" width="22" height="18" rx="4" fill="#79b5ac" stroke="#82f1c8" strokeWidth="1.2"/>
+  <rect x="144" y="338" width="12" height="10" rx="2" fill="#325866"/>
+  <path d="M150 348V370Q150 386 168 386H214" fill="none" stroke="#4d828c" strokeWidth="6" strokeLinecap="round"/>
+  <path className="phoneCableFlow" d="M150 348V370Q150 386 168 386H214" fill="none" stroke="#82f1c8" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="10 18"/>
+ </svg>
+}
+
+function PhoneCharge({salesTWh}){
+ const phoneWh=19.25
+ const chargesEok=Math.round(((salesTWh*1e12)/phoneWh)/1e8)
+ return <article className="phoneCard">
+  <figure className="phoneMedia"><PhoneGraphic/></figure>
+  <div className="phoneStats">
+   <small className="phoneTag">스마트폰 완충 횟수</small>
+   <strong className="phoneCount"><Count value={chargesEok} mode="joEok"/><em>번</em></strong>
+  </div>
+ </article>
+}
+
 function History(){
  return <div className="wide row"><div><small>2025년 전력 소비량</small>
  <div className="salesHeadline"><strong><Count value={d.demand.currentSales} digits={1}/></strong>
  <div><b>+<Count value={d.demand.sales} digits={3}/></b><small>TWh/년</small></div></div>
  <h3>TWh</h3><p>2020~2025년 연평균 증가량</p></div>
- <Chart id="history" alt="2015~2025년 한국의 연간 전력소비량. 2020년 509.270 TWh, 2025년 549.417 TWh. 연평균 8.029 TWh 증가"/></div>
+ <PhoneCharge salesTWh={d.demand.currentSales}/></div>
 }
 function Fuel(){
  return <><div className="pair compact"><div><small>2025년 총발전량의 <Count value={60} digits={1} suffix="%"/></small><strong className="orange"><Count value={375.06} digits={2}/><em> TWh</em></strong></div>

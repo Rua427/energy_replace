@@ -12,8 +12,13 @@ export function eokMan(value){
  const total=Math.round(value)
  return total>=10000?num(Math.floor(total/10000))+'억 '+num(total%10000)+'만':num(total)+'만'
 }
+export function joEok(value){
+ const total=Math.round(value)
+ const jo=Math.floor(total/10000),eok=total%10000
+ return jo?(eok?num(jo)+'조 '+num(eok)+'억':num(jo)+'조'):num(eok)+'억'
+}
 function format(value,digits,mode,suffix){
- const formats={money,eokMan,year:value=>String(Math.round(value))}
+ const formats={money,eokMan,joEok,year:value=>String(Math.round(value))}
  return (formats[mode]?.(value)??num(value,digits))+suffix
 }
 
