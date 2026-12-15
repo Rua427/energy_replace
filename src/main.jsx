@@ -28,6 +28,8 @@ const getTitles=()=>{
  try{
   const current=JSON.parse(localStorage.getItem(titleKey))
   if(Array.isArray(current)&&current.length===titles.length)return current
+  const prev18=JSON.parse(localStorage.getItem('energy-consumption-18-framing-visual-titles'))
+  if(Array.isArray(prev18)&&prev18.length===titles.length+1)return [...prev18.slice(0,2),...prev18.slice(3)]
   const prev16=JSON.parse(localStorage.getItem('energy-consumption-16-earth-10eok-titles'))
   if(Array.isArray(prev16)&&prev16.length===titles.length-1)return [...prev16,titles[titles.length-1]]
   const prev15=JSON.parse(localStorage.getItem('energy-consumption-15-pika-titles'))

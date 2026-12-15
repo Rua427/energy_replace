@@ -38,24 +38,247 @@ function Cover(){
   {Array.from({length:36},(_,i)=><path key={i} d={`M-10 ${810+i*10}Q380 ${740+i*16} 820 ${826+i*8} T1540 ${804+i*4} T1930 ${715+i*10}V1200H-10Z`} fill="#082933" stroke="#62e3c1" strokeOpacity=".56" strokeWidth="2"/>)}
  </svg>
 }
+function GreenhouseGraphic(){
+ return <svg className="ghgSvg" viewBox="0 0 1700 490" role="img" aria-label="화력발전소 굴뚝에서 배출된 온실가스가 대기층을 두껍게 만들어 태양열이 빠져나가지 못하고 지표면 사이를 되튕기며 갇히고, 이로 인해 온도계가 상승하며 빙하 융해·폭염·폭우 침수가 발생하는 과정을 글자 없이 표현한 인과 단면 일러스트">
+  <defs>
+   <clipPath id="ghgClip"><rect x="0" y="0" width="1700" height="490" rx="18"/></clipPath>
+   <clipPath id="ghgIceClip"><rect x="1320" y="38" width="336" height="130" rx="14"/></clipPath>
+   <clipPath id="ghgHeatClip"><rect x="1320" y="180" width="336" height="130" rx="14"/></clipPath>
+   <clipPath id="ghgFloodClip"><rect x="1320" y="322" width="336" height="130" rx="14"/></clipPath>
+   <clipPath id="ghgThermClip"><rect x="1225" y="82" width="20" height="270" rx="10"/></clipPath>
+   <linearGradient id="ghgSun" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stopColor="#f9ef99"/>
+    <stop offset="100%" stopColor="#ffa376"/>
+   </linearGradient>
+   <linearGradient id="ghgHeatGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stopColor="#ffb17b"/>
+    <stop offset="55%" stopColor="#ffa376"/>
+    <stop offset="100%" stopColor="#ff8566"/>
+   </linearGradient>
+   <linearGradient id="ghgMercGrad" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0%" stopColor="#ff8566"/>
+    <stop offset="65%" stopColor="#ffa376"/>
+    <stop offset="100%" stopColor="#f9ef99"/>
+   </linearGradient>
+   <linearGradient id="ghgLayerGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stopColor="#79b5ac" stopOpacity=".18"/>
+    <stop offset="35%" stopColor="#ffb17b" stopOpacity=".28"/>
+    <stop offset="85%" stopColor="#ff8566" stopOpacity=".32"/>
+    <stop offset="100%" stopColor="#ff8566" stopOpacity=".05"/>
+   </linearGradient>
+   <radialGradient id="ghgGroundGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stopColor="#ff8566" stopOpacity=".36"/>
+    <stop offset="60%" stopColor="#ffb17b" stopOpacity=".14"/>
+    <stop offset="100%" stopColor="#082933" stopOpacity="0"/>
+   </radialGradient>
+   <marker id="ghgArrowYellow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1.5L10.5 6L1 10.5L3.2 6Z" fill="#f9ef99"/>
+   </marker>
+   <marker id="ghgArrowOrange" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1.5L10.5 6L1 10.5L3.2 6Z" fill="#ff8566"/>
+   </marker>
+   <marker id="ghgArrowSoft" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1 1.5L10.5 6L1 10.5L3.2 6Z" fill="#79b5ac"/>
+   </marker>
+  </defs>
+
+  <g clipPath="url(#ghgClip)">
+   {/* Background & cover-style earth contour terrain */}
+   <rect width="1700" height="490" fill="#041f27"/>
+   <ellipse cx="780" cy="396" rx="340" ry="44" fill="url(#ghgGroundGlow)"/>
+   <path d="M-10 392Q380 356 760 388T1440 378T1710 364V500H-10Z" fill="#082933"/>
+   {Array.from({length:8},(_,i)=><path key={i} d={`M-10 ${392+i*13}Q380 ${356+i*15} 760 ${388+i*12}T1440 ${378+i*10}T1710 ${364+i*13}`} fill="none" stroke="#62e3c1" strokeOpacity={Math.max(.1,.44-i*.05)} strokeWidth="1.8"/>)}
+
+   {/* Underground fossil seam (left) */}
+   <path d="M40 426Q145 412 250 434T425 424L405 466Q255 478 135 464T40 456Z" fill="#0b313d" stroke="#1d4653" strokeWidth="1.5"/>
+   <path d="M90 442L126 435L148 449L112 456Z" fill="#1d4653"/>
+   <path d="M188 446L230 439L246 454L202 458Z" fill="#1d4653"/>
+   <path d="M276 440L322 433L342 446L294 453Z" fill="#1d4653"/>
+   <path d="M126 444H306" stroke="#ffb17b" strokeOpacity=".26" strokeWidth="3" strokeDasharray="8 10"/>
+
+   {/* Left: Fossil power plant silhouette */}
+   <g className="ghgPlant">
+    {/* Cooling tower */}
+    <path d="M84 388Q104 300 98 228H156Q150 300 170 388Z" fill="#1d4653" stroke="#325866" strokeWidth="2"/>
+    <path d="M98 228Q127 234 156 228" fill="none" stroke="#79b5ac" strokeOpacity=".55" strokeWidth="3"/>
+    {/* Powerhouse & boiler */}
+    <rect x="176" y="294" width="176" height="94" rx="4" fill="#325866"/>
+    <rect x="192" y="264" width="124" height="34" rx="3" fill="#1d4653"/>
+    <rect x="196" y="320" width="26" height="12" rx="2" fill="#ffb17b" opacity=".68"/>
+    <rect x="234" y="320" width="26" height="12" rx="2" fill="#ffb17b" opacity=".68"/>
+    <rect x="272" y="320" width="26" height="12" rx="2" fill="#ffb17b" opacity=".68"/>
+    {/* Smokestacks */}
+    <path d="M214 264L220 174H240L246 264Z" fill="#4a7c87"/>
+    <rect x="219" y="172" width="22" height="6" rx="2" fill="#79b5ac"/>
+    <path d="M274 264L281 152H303L310 264Z" fill="#4a7c87"/>
+    <rect x="280" y="150" width="24" height="6" rx="2" fill="#79b5ac"/>
+    {/* Rising smoke plumes feeding atmospheric blanket */}
+    <g className="ghgSmoke s1" fill="#79b5ac" opacity=".46">
+     <circle cx="232" cy="146" r="14"/><circle cx="250" cy="130" r="18"/>
+     <circle cx="276" cy="116" r="22"/><circle cx="310" cy="108" r="25"/>
+    </g>
+    <g className="ghgSmoke s2" fill="#4a7c87" opacity=".52">
+     <circle cx="294" cy="128" r="15"/><circle cx="316" cy="108" r="20"/>
+     <circle cx="348" cy="96" r="24"/><circle cx="386" cy="94" r="27"/>
+    </g>
+    <g className="ghgSmoke s3" fill="#ffb17b" opacity=".22">
+     <circle cx="332" cy="112" r="16"/><circle cx="372" cy="104" r="21"/>
+     <circle cx="416" cy="104" r="24"/>
+    </g>
+    {/* Greenhouse gas 3-atom molecule silhouettes */}
+    <g className="ghgMol m1" transform="translate(274 102)">
+     <line x1="-13" y1="0" x2="13" y2="0" stroke="#79b5ac" strokeWidth="2.5"/>
+     <circle r="6.5" fill="#ffb17b"/><circle cx="-13" r="4.5" fill="#79b5ac"/><circle cx="13" r="4.5" fill="#79b5ac"/>
+    </g>
+    <g className="ghgMol m2" transform="translate(362 84) rotate(-14)">
+     <line x1="-14" y1="0" x2="14" y2="0" stroke="#79b5ac" strokeWidth="2.5"/>
+     <circle r="7" fill="#ff8566"/><circle cx="-14" r="5" fill="#79b5ac"/><circle cx="14" r="5" fill="#79b5ac"/>
+    </g>
+    <g className="ghgMol m3" transform="translate(658 142) rotate(10)">
+     <line x1="-13" y1="0" x2="13" y2="0" stroke="#ffb17b" strokeWidth="2.4"/>
+     <circle r="6.5" fill="#ff8566"/><circle cx="-13" r="4.5" fill="#f9ef99"/><circle cx="13" r="4.5" fill="#f9ef99"/>
+    </g>
+    <g className="ghgMol m4" transform="translate(945 152) rotate(-10)">
+     <line x1="-13" y1="0" x2="13" y2="0" stroke="#ffb17b" strokeWidth="2.4"/>
+     <circle r="6.5" fill="#ff8566"/><circle cx="-13" r="4.5" fill="#f9ef99"/><circle cx="13" r="4.5" fill="#f9ef99"/>
+    </g>
+   </g>
+
+   {/* Center: Sun, thick greenhouse blanket & trapped heat */}
+   <g className="ghgMechanism">
+    {/* Sun (same gradient as cover) */}
+    <circle className="ghgSunAura" cx="515" cy="70" r="64" fill="#f9ef99" opacity=".12"/>
+    <circle cx="515" cy="70" r="44" fill="url(#ghgSun)"/>
+
+    {/* Thick arched greenhouse gas blanket */}
+    <g className="ghgBlanket">
+     <path d="M350 110Q755 82 1145 138L1135 198Q755 148 368 172Z" fill="url(#ghgLayerGrad)"/>
+     <path d="M362 128Q755 102 1140 156" fill="none" stroke="#79b5ac" strokeOpacity=".42" strokeWidth="2.5"/>
+     <path d="M372 170Q755 148 1134 196" fill="none" stroke="#ff8566" strokeOpacity=".65" strokeWidth="3.5" strokeDasharray="10 8"/>
+    </g>
+
+    {/* Incoming solar rays */}
+    <g fill="none" stroke="#f9ef99" strokeWidth="4" strokeLinecap="round" markerEnd="url(#ghgArrowYellow)">
+     <path className="ghgRayIn" d="M518 120L578 372" strokeOpacity=".86" strokeDasharray="14 10"/>
+     <path className="ghgRayIn d2" d="M542 114L650 374" strokeOpacity=".86" strokeDasharray="14 10"/>
+     <path className="ghgRayIn d3" d="M562 104L726 370" strokeOpacity=".75" strokeDasharray="14 10"/>
+    </g>
+
+    {/* Tiny fraction escaping to space */}
+    <path className="ghgRayOut" d="M774 162L798 76" fill="none" stroke="#79b5ac" strokeOpacity=".45" strokeWidth="3" strokeDasharray="7 7" strokeLinecap="round" markerEnd="url(#ghgArrowSoft)"/>
+
+    {/* Trapped heat bouncing repeatedly between ground and gas blanket (base + animated flow) */}
+    <path d="M598 378L690 182L782 378L880 184L976 380L1064 198L1124 352" fill="none" stroke="#ff8566" strokeOpacity=".36" strokeWidth="6" strokeLinejoin="round" strokeLinecap="round"/>
+    <path className="ghgBounce" d="M598 378L690 182L782 378L880 184L976 380L1064 198L1124 352" fill="none" stroke="url(#ghgHeatGrad)" strokeWidth="6" strokeLinejoin="round" strokeLinecap="round" strokeDasharray="24 14" markerEnd="url(#ghgArrowOrange)"/>
+    {/* Static reflection arrowheads so bounce direction reads in print/pause */}
+    <path d="M726 258L740 288" fill="none" stroke="#ff8566" strokeWidth="4.5" markerEnd="url(#ghgArrowOrange)"/>
+    <path d="M918 262L932 292" fill="none" stroke="#ff8566" strokeWidth="4.5" markerEnd="url(#ghgArrowOrange)"/>
+
+    {/* Impact ripples at gas blanket underside */}
+    <circle className="ghgHit h1" cx="690" cy="180" r="14" fill="none" stroke="#ffb17b" strokeWidth="3"/>
+    <circle className="ghgHit h2" cx="880" cy="184" r="14" fill="none" stroke="#ff8566" strokeWidth="3"/>
+    <circle className="ghgHit h3" cx="1064" cy="198" r="14" fill="none" stroke="#ff8566" strokeWidth="3"/>
+
+    {/* Ground shimmer heat waves */}
+    <g className="ghgShimmer" fill="none" stroke="#ffb17b" strokeWidth="3" strokeLinecap="round" opacity=".75">
+     <path d="M626 362Q618 348 626 334T626 308"/>
+     <path d="M816 364Q808 350 816 336T816 310"/>
+     <path d="M1006 364Q998 350 1006 336T1006 310"/>
+    </g>
+   </g>
+
+   {/* Right: Rising thermometer & 3 climate impact silhouette panels */}
+   <g className="ghgResults">
+    {/* Large flat thermometer */}
+    <circle className="ghgHeatRing" cx="1235" cy="384" r="54" fill="none" stroke="#ff8566" strokeWidth="2.5" opacity=".45"/>
+    <rect x="1215" y="66" width="40" height="296" rx="20" fill="#143d48" stroke="#79b5ac" strokeWidth="3"/>
+    <circle cx="1235" cy="384" r="42" fill="#143d48" stroke="#79b5ac" strokeWidth="3"/>
+    <g clipPath="url(#ghgThermClip)">
+     <rect x="1225" y="82" width="20" height="270" fill="#082933"/>
+     <rect className="ghgMercury" x="1225" y="102" width="20" height="256" rx="8" fill="url(#ghgMercGrad)"/>
+    </g>
+    <circle cx="1235" cy="384" r="28" fill="#ff8566"/>
+    <circle cx="1225" cy="374" r="7" fill="#f9ef99" opacity=".55"/>
+    {/* Thermometer tick marks */}
+    <g stroke="#79b5ac" strokeWidth="2.5" strokeLinecap="round" opacity=".75">
+     <line x1="1264" y1="108" x2="1280" y2="108"/>
+     <line x1="1264" y1="156" x2="1276" y2="156"/>
+     <line x1="1264" y1="204" x2="1280" y2="204"/>
+     <line x1="1264" y1="252" x2="1276" y2="252"/>
+     <line x1="1264" y1="300" x2="1280" y2="300"/>
+    </g>
+
+    {/* Panel 1: Melting glacier */}
+    <rect x="1320" y="38" width="336" height="130" rx="14" fill="#082933" stroke="#204f5c" strokeWidth="2"/>
+    <g clipPath="url(#ghgIceClip)">
+     <path d="M1320 132Q1385 122 1450 132T1580 130T1660 134V170H1320Z" fill="#143d48"/>
+     <path d="M1320 132Q1385 122 1450 132T1580 130T1660 134" fill="none" stroke="#62e3c1" strokeOpacity=".6" strokeWidth="2"/>
+     <path d="M1350 134L1384 64L1424 94L1448 54L1476 134Z" fill="#79b5ac"/>
+     <path d="M1448 54L1424 94L1444 134H1476Z" fill="#4a7c87"/>
+     <g className="ghgIceDrift">
+      <path d="M1494 136L1518 76L1562 96L1588 136Z" fill="#b6cfcf"/>
+      <path d="M1518 76L1540 136H1588L1562 96Z" fill="#79b5ac"/>
+     </g>
+     <path className="ghgDrop d1" d="M1486 98C1486 98 1480 108 1480 112A6 6 0 0 0 1492 112C1492 108 1486 98 1486 98Z" fill="#62e3c1"/>
+     <path className="ghgDrop d2" d="M1612 94C1612 94 1607 103 1607 107A5 5 0 0 0 1617 107C1617 103 1612 94 1612 94Z" fill="#62e3c1"/>
+    </g>
+
+    {/* Panel 2: Heatwave & drought */}
+    <rect x="1320" y="180" width="336" height="130" rx="14" fill="#082933" stroke="#204f5c" strokeWidth="2"/>
+    <g clipPath="url(#ghgHeatClip)">
+     <circle className="ghgSunPulse" cx="1596" cy="224" r="34" fill="#ff8566" opacity=".2"/>
+     <circle cx="1596" cy="224" r="22" fill="url(#ghgSun)"/>
+     {/* Cracked dry earth & leafless bent tree */}
+     <path d="M1320 278H1660V314H1320Z" fill="#143d48"/>
+     <path d="M1346 290L1372 284L1390 298L1416 286M1494 288L1522 296L1548 284L1578 298" fill="none" stroke="#ffb17b" strokeOpacity=".55" strokeWidth="2" strokeLinecap="round"/>
+     <path d="M1414 278Q1418 242 1404 216M1414 246L1436 226M1408 232L1386 216" fill="none" stroke="#4a7c87" strokeWidth="5" strokeLinecap="round"/>
+     <g className="ghgHeatArc" fill="none" stroke="#ffa376" strokeWidth="2.5" strokeLinecap="round">
+      <path d="M1476 266Q1470 252 1476 238T1476 212"/>
+      <path d="M1516 266Q1510 252 1516 238T1516 212"/>
+     </g>
+    </g>
+
+    {/* Panel 3: Heavy rain & coastal flooding */}
+    <rect x="1320" y="322" width="336" height="130" rx="14" fill="#082933" stroke="#204f5c" strokeWidth="2"/>
+    <g clipPath="url(#ghgFloodClip)">
+     {/* Storm cloud */}
+     <path d="M1374 374H1514A18 18 0 0 0 1516 338A26 26 0 0 0 1466 334A24 24 0 0 0 1420 342A17 17 0 0 0 1374 374Z" fill="#325866"/>
+     {/* Rain streaks */}
+     <g className="ghgRain" stroke="#62e3c1" strokeWidth="2.5" strokeLinecap="round" opacity=".75">
+      <line x1="1394" y1="382" x2="1384" y2="404"/>
+      <line x1="1426" y1="382" x2="1416" y2="404"/>
+      <line x1="1458" y1="382" x2="1448" y2="404"/>
+      <line x1="1490" y1="382" x2="1480" y2="404"/>
+     </g>
+     {/* Coastal house partially flooded */}
+     <path d="M1540 426V394L1568 374L1596 394V426Z" fill="#1d4653" stroke="#79b5ac" strokeWidth="2"/>
+     <rect x="1560" y="398" width="16" height="12" rx="2" fill="#ffb17b" opacity=".8"/>
+     {/* Rising flood wave */}
+     <g className="ghgFloodWave">
+      <path d="M1316 420Q1385 404 1455 420T1595 416T1668 422V462H1316Z" fill="#325866" opacity=".9"/>
+      <path d="M1316 420Q1385 404 1455 420T1595 416T1668 422" fill="none" stroke="#62e3c1" strokeWidth="2.5"/>
+     </g>
+    </g>
+   </g>
+  </g>
+ </svg>
+}
+
 function Framing(){
- return <div className="row framing">
-  <article className="framingCard problem">
-   <small className="framingTag orange">전환 배경</small>
-   <h2>화석연료 발전은 온실가스의 주요 배출원</h2>
-   <strong className="orange"><Count value={31.6} digits={1} suffix="%"/><em> 전환 부문 비중</em></strong>
-   <div className="framingRow"><span>전력 생산 온실가스 배출량 (2025년)</span><b className="orange"><Count value={m.ghg_mt} digits={2}/>백만 톤</b></div>
-   <div className="framingRow"><span>총발전량 중 화석발전 비중</span><b className="orange"><Count value={m.fossil_share} digits={1} suffix="%"/> · <Count value={m.fossil_TWh} digits={2}/> TWh</b></div>
-   <pre className="ghgCode"><code>{d.codes.ghg}</code></pre>
-  </article>
-  <span className="framingArrow" aria-hidden="true">→</span>
-  <article className="framingCard solution">
-   <small className="framingTag accent">분석 가정</small>
-   <h2>화석발전량을 재생에너지로 모두 대체</h2>
-   <strong><Count value={100} digits={0} suffix="%"/><em> 화석발전량 대체</em></strong>
-   <div className="framingRow"><span>대체 목표에 포함할 전력량</span><b>기존 화석발전량 + 소비 증가분</b></div>
-   <div className="framingRow"><span>계산할 항목</span><b>수요 증가에 따른 대체 시점과 비용</b></div>
-  </article>
+ return <div className="ghgLayout">
+  <div className="ghgStage"><GreenhouseGraphic/></div>
+  <div className="ghgBottom">
+   <div className="ghgStats">
+    <div className="ghgStat"><small>전환 부문 온실가스 비중</small><b className="orange"><Count value={31.6} digits={1} suffix="%"/></b></div>
+    <div className="ghgStat"><small>전력 생산 배출량</small><b className="orange"><Count value={m.ghg_mt} digits={2}/>백만 톤</b></div>
+    <div className="ghgStat"><small>화석발전 비중</small><b className="orange"><Count value={m.fossil_share} digits={1} suffix="%"/> · <Count value={m.fossil_TWh} digits={2}/> TWh</b></div>
+   </div>
+   <span className="ghgArrow" aria-hidden="true">→</span>
+   <article className="ghgGoal">
+    <div className="ghgGoalHead"><small>분석 가정</small><span>화석발전량을 재생에너지로 모두 대체</span></div>
+    <b className="ghgGoalNum"><Count value={100} digits={0} suffix="%"/><em>화석발전량 대체</em></b>
+   </article>
+  </div>
  </div>
 }
 
