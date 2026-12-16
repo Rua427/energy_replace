@@ -40,7 +40,7 @@ function GrowthChart({inspect}){
  </div>
 }
 
-function Listing({source}){
+export function Listing({source}){
  return <pre><code>{source.trim().split(/("[^"]*"|\b(?:for|in|print|sum|annual_cost|price_schedule|from|import|def|return|assert|read_csv|query|set_index|concat)\b|\b\d+(?:\.\d+)?\b)/g).map((s,i)=><span key={i} style={{color:i%2===0?'inherit':s.startsWith('"')?'var(--mint)':/^\d/.test(s)?'var(--sun)':'#9bc9ff'}}>{s}</span>)}</code></pre>
 }
 

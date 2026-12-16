@@ -1,0 +1,83 @@
+/* Cover controls share the stage, so they stay beside the headline in full screen. */
+.versionSwitch{position:absolute;left:110px;bottom:162px;display:flex;gap:8px;border:2px solid #5b8589;background:#061f28;padding:8px;border-radius:18px}
+.versionSwitch button{display:flex;align-items:center;justify-content:center;gap:18px;min-width:300px;padding:20px 32px;border-radius:11px;line-height:1.25;font-size:34px;font-weight:700}
+.versionSwitch kbd,.versionSwitch .versionLetter{opacity:1;font:700 29px Jet;color:inherit;border:2px solid currentColor;border-radius:7px;min-width:48px;line-height:44px}
+.versionSwitch span{font-size:28px;font-weight:550;opacity:.85}
+.versionSwitch button:hover{background:#19434e}
+.versionSwitch button[aria-pressed=true]{background:var(--mint);color:var(--slide-bg)}
+.revised:not(.b0) h1{font-size:72px}
+.revised:not(.b0) header{font-size:27px}
+.revised.b0 h1{font-size:109px}
+.revised .bSplit{display:grid;grid-template-columns:1040px 1fr;align-items:center;gap:83px;height:670px}
+.bStory h2{font-size:53px;letter-spacing:-.04em;margin-top:16px}
+.bStory strong{font-size:109px;margin:12px 0 28px}
+.bStory em{font-size:40px}
+.bStory p,.bAnswer p{font-size:34px;line-height:1.55;color:var(--soft)}
+.bStory b,.bCosts b,.bHourly b,.bAnswer h2 span{color:var(--mint)}
+.bStory .orange b{color:var(--sun)}
+.b2 .compact{height:422px}
+.b2 .strip{height:111px}
+.needLine{padding-top:37px;border-top:2px solid var(--line);font-size:39px}
+.revised .growthSplit{grid-template-columns:980px 1fr}
+.growthSplit .cell{padding:38px}
+.growthSplit .cell pre{font-size:26px;line-height:1.55;margin-top:25px;letter-spacing:-.032em}
+.growthSplit .cell .cellOut{font-size:29px}
+.bMeasure{margin:38px 0;font-size:36px}
+.bMeasure>div:first-child{display:flex;justify-content:space-between;align-items:baseline}
+.bTrack{margin-top:14px;background:#1c434b;height:19px}
+.bTrack>div{height:100%;background:currentColor;transform-origin:left}
+.revised .targetSplit{grid-template-columns:810px 1fr;gap:105px}
+.targetSplit .bStory h2{font-size:63px}
+.targetSplit .bStory strong{font-size:125px}
+.targetBars .bMeasure{margin:31px 0}
+.targetBars .bMeasure:last-child{margin-bottom:0}
+.targetSplit .bStory button{margin-top:38px}
+.bCosts,.bHourly{margin-top:55px}
+.bCostIntro,.bHourly>p{font-size:38px;line-height:1.45}
+.bCosts table{margin:48px 0 40px;width:100%;font-size:43px}
+.bCosts th,.bCosts td{height:100px}
+.bCosts thead th{font-size:30px;height:71px}
+.bCosts td.accent{font-weight:700}
+.bCosts footer,.bHourly footer{display:flex;align-items:center;justify-content:space-between;font-size:30px;line-height:1.6;color:var(--soft)}
+.bCosts button{margin:0}
+.bHourly>p{font-size:34px}
+.bHourly .bSplit{height:490px;gap:80px}
+.bHourly figcaption{font-size:30px;display:flex;justify-content:space-between}
+.bHourly figcaption span{color:var(--sun);font-size:27px}
+.bHourly svg{display:block;width:100%;font-size:26px;fill:var(--soft)}
+.bHourly .bStory strong{font-size:117px}
+.bHourly footer,.bAnswer footer{border-top:2px solid var(--line);padding-top:32px}
+.bAnswer{display:grid;grid-template-columns:1fr 590px;align-items:center;height:660px;column-gap:85px;grid-template-rows:490px auto}
+.bAnswer h2{font-size:64px;line-height:1.48;letter-spacing:-.04em;margin-top:24px}
+.answerRatio{border-left:2px solid var(--line);padding-left:75px}
+.answerRatio strong{font-size:173px;line-height:1.2;color:var(--sun)}
+.answerRatio em{font-size:75px;margin-left:14px}
+.answerRatio p{font-size:30px}
+.answerBudget{
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ gap:6px;
+ margin-top:26px;
+ padding-top:22px;
+ border-top:2px solid var(--line);
+}
+.answerBudget b{color:var(--mint);font-size:62px;line-height:1.15;letter-spacing:-.04em}
+.bAnswer footer{grid-column:1/-1;font-size:37px;line-height:1.6;color:var(--soft)}
+@media screen and (prefers-reduced-motion:no-preference){
+ .active.revised>.bSplit,.active .bCosts,.active .bHourly,.active .bAnswer,.active .needLine{animation:enter .45s both}
+ .active .bTrack>div{animation:growBar .8s ease-out both}
+}
+@keyframes growBar{from{transform:scaleX(0)}}
+@media(max-width:520px){
+ .controls{right:50%;transform:translateX(50%);font-size:14px;white-space:nowrap}
+ .controls button{padding:8px}
+ .controls kbd{display:none}
+}
+@media print{.versionSwitch,.revised .inspect{display:none!important}}
+@media (prefers-reduced-motion:reduce),print{
+ .deck-stage,.slide,.slide *{transition:none!important}
+}
+@media screen and (max-width:520px){
+ .versionSwitch{transform:scale(1.72);transform-origin:bottom left;bottom:113px}
+}

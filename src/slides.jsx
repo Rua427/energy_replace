@@ -1,4 +1,5 @@
 import {demandViews,demandTitles,demandLabels,demandSources} from './Demand.jsx'
+import {Sales,CompareGrowth,Targets,Costs,Hourly,Answer} from './Revised.jsx'
 import React,{useRef} from 'react'
 import {Count,num,useSlideCount} from './Motion.jsx'
 import pikaImg from '../assets/pika-2x.webp'
@@ -427,20 +428,72 @@ function Region(){
 function Countries(){
  return <Chart id="countries" alt="재생·화석·원전 비중 순으로 한국 10.4·60.0·29.6%, 중국 37.0·58.3·4.6%, 일본 23.6·67.3·9.1%"/>
 }
-function Trend({inspect}){
+function Trend({inspect,compareConsumption=false}){
+ const renewableAlt='한국 재생발전량은 2015년 15.2, 2020년 40.40, 2025년 64.93 TWh'
+ const comparisonAlt=`2015~2025년 한국의 연간 재생발전량과 전력 소비량. ${renewableAlt}. 전력 소비량은 2015년 483.655, 2020년 ${num(d.demand.previousSales,3)}, 2025년 ${num(d.demand.currentSales,3)} TWh입니다.`
  return <div className="pair"><div><Code id="trend"><p>2020~2025년 실적의 연평균 증가량</p></Code><button className="inspect" onClick={()=>inspect(0)}>전체 Python 코드 보기　C</button></div>
- <div><Chart id="trend" alt="한국 재생발전량은 2015년 15.2, 2020년 40.40, 2025년 64.93TWh"/><p className="formula">연평균 <b>+<Count value={m.TWh_per_year} digits={3}/> TWh</b></p></div></div>
+ <div><Chart id={compareConsumption?'trendWithConsumption':'trend'} alt={compareConsumption?comparisonAlt:renewableAlt}/><p className="formula">{compareConsumption&&'재생발전 '}연평균 <b>+<Count value={m.TWh_per_year} digits={3}/> TWh</b></p></div></div>
+}
+function TrendWithConsumption(props){
+ return <Trend {...props} compareConsumption/>
 }
 const views=[Cover,Framing,History,Fuel,Pikachu,Quiz,Region,Countries,Trend,...demandViews]
 
-export function Slide({index:i,active,open,reveal,step,revealStep,title,edit,inspect}){
- const View=views[i]
- const slide=useRef(null)
- useSlideCount(slide,active&&(i!==5||open)&&i!==14&&i!==15)
- return <section ref={slide} className={'slide s'+i+(active?' active':'')} aria-hidden={!active} inert={!active} aria-label={i+1+'장 '+title}>
- <header><span>{labels[i]}　 <i>/</i>　{source[i]}</span><span>{String(i+1).padStart(2,'0')}　/　{views.length}</span></header>
- <h1 key={String(edit&&active)} contentEditable={edit&&active} suppressContentEditableWarning spellCheck="false">{!i&&title===titles[0]&&!edit?<>한국은 언제<br/><span>화석발전을</span><br/>멈출 수 있을까?</>:title}</h1>
- <View inspect={inspect} open={open} reveal={reveal} active={active} step={step} revealStep={revealStep}/>
- </section>
+function Replacement(){
+ return <><Fuel/><div className="needLine">추가로 필요한 재생발전량　=　<b className="orange">375.06 TWh</b>　+　<b className="accent">2025년 이후 늘어난 소비량</b></div></>
 }
 
+const revisedSlides=[
+ [Cover,'지금 속도로 화석발전을 대체할 수 있을까?',labels[0],source[0]],
+ [Sales,'한국의 전력소비는 얼마나 늘었을까?','전국 전력소비','2015–2025  /  지역에너지통계연보 · 한국전력 판매전력량'],
+ [Replacement,'화석발전량에 늘어날 소비까지 더한다',labels[3],source[3]],
+ [Quiz,titles[5],labels[5],source[5]],
+ [Region,'소비가 많은 곳에서 재생전기도 많이 만들까?',labels[6],source[6]],
+ [Countries,'발전량 중 재생에너지의 비중은 얼마나 될까?',labels[7],source[7]],
+ [CompareGrowth,'재생발전은 소비만큼 빠르게 늘었을까?','연평균 증가량','2020–2025  /  지역에너지통계연보 · 한국전력 · OWID'],
+ [demandViews[0],'지금 속도로는 늘어나는 소비도 채우기 어렵다',labels[9],source[9]],
+ [Targets,'목표 연도까지 매년 얼마나 더 만들어야 할까?','목표별 필요 증가량','2026년부터 균등 증설  /  연간 설치 상한 없음'],
+ [Costs,'목표별로 설비와 비용은 얼마나 필요할까?','설비와 비용','2026년부터 목표 연도까지 누적  /  에너지경제연구원 · 제11차 전력수급기본계획'],
+ [Hourly,'연간 발전량이 충분해도 밤에 전기가 부족할까?','2040년 별도 시험','균형안  /  2025년 전국 8,760시간 수급 패턴 적용'],
+ [Answer,'그래서 언제 화석발전을 멈출 수 있을까?','결론','2020–2025년 추세  /  연간 발전량 기준']
+]
+const originalSlides=views.map((View,i)=>[View,titles[i],labels[i],source[i],'s'+i])
+const styledRevisedSlides=revisedSlides.map((slide,i)=>[
+ ...slide,'revised b'+i+(i===0?' s0':slide[0]===Quiz?' s5':'')
+])
+export const editedOriginalIndexes=[0,1,2,3,4,8,9,10,11,12,13,14,15]
+export const slideVersions={
+ A:{label:'기존안',slides:originalSlides},
+ B:{label:'개선안',slides:styledRevisedSlides},
+ C:{label:'편집안',slides:[
+  ...editedOriginalIndexes.map(i=>i===8
+   ? [TrendWithConsumption,titles[i],labels[i],'2015–2025  /  지역에너지통계연보 · 한국전력 · OWID  /  2024년 소비량 잠정','s8']
+   : originalSlides[i]),
+  styledRevisedSlides.at(-1)
+ ]}
+}
+
+function VersionSwitch({version,choose,edit}){
+ return <nav className="versionSwitch" aria-label="발표 버전 선택">
+  {Object.entries(slideVersions).map(([id,{label,slides}])=><button key={id} type="button" disabled={edit}
+   aria-pressed={version===id} aria-keyshortcuts={id==='C'?undefined:id} onClick={e=>{choose(id);if(e.detail)e.currentTarget.blur()}}>
+   {id==='C'?<span className="versionLetter">C</span>:<kbd>{id}</kbd>}{label} <span>{slides.length}장</span>
+  </button>)}
+ </nav>
+}
+
+export function Slide({index:i,active,open,reveal,step,revealStep,title,edit,inspect,version,choose}){
+ const {slides}=slideVersions[version]
+ const [View,originalTitle,label,credit,style]=slides[i]
+ const slide=useRef(null)
+ const quiz=View===Quiz
+ const hasOwnCount=View===demandViews[5]||View===demandViews[6]
+ useSlideCount(slide,active&&(!quiz||open)&&!hasOwnCount)
+ const coverTitle=version==='B'?<>지금 속도로<br/><span>화석발전을</span><br/>대체할 수 있을까?</>:<>한국은 언제<br/><span>화석발전을</span><br/>멈출 수 있을까?</>
+ return <section ref={slide} className={'slide '+style+(active?' active':'')} aria-hidden={!active} inert={!active} aria-label={i+1+'장 '+title}>
+ <header><span>{label}　 <i>/</i>　{credit}</span><span>{String(i+1).padStart(2,'0')}　/　{slides.length}</span></header>
+ <h1 key={String(edit&&active)} contentEditable={edit&&active} suppressContentEditableWarning spellCheck="false">{!i&&title===originalTitle&&!edit?coverTitle:title}</h1>
+ <View inspect={inspect} open={open} reveal={reveal} active={active} step={step} revealStep={revealStep} showAnnualCost={version==='C'&&View===Answer}/>
+ {!i&&<VersionSwitch {...{version,choose,edit}}/>}
+ </section>
+}
