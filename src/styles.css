@@ -29,14 +29,6 @@ small,.headings{font-size:30px;color:var(--soft)}
 pre{line-height:1.68;margin-top:30px;letter-spacing:-.04em}
 code{font-family:Jet;font-weight:500}
 .codeBox p{color:var(--soft);font-size:29px;border-top:1px solid var(--line);padding-top:24px;margin-top:29px}
-.question{display:flex;gap:83px;align-items:center;height:574px;justify-content:center}
-.question strong{font-size:106px;margin-top:16px}
-.question>span{color:var(--soft);font-size:84px}
-.question button{padding:25px 42px;font-size:36px;border-radius:10px;background:var(--mint);color:var(--slide-bg)}
-.hidden{display:none}
-.ranks{display:grid;grid-template-columns:1fr 1fr;gap:55px}
-.rank>div{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line);font-size:34px}
-.rank small{display:block;margin-bottom:20px}
 /* === Off-stage controls and separate script === */
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
 button:disabled{opacity:.4;cursor:default}
@@ -60,8 +52,7 @@ kbd{font:14px Jet;color:var(--mint)}
 @page{size:1920px 1080px;margin:0}
 @media print{
  *{print-color-adjust:exact;-webkit-print-color-adjust:exact;animation:none!important}
- .controls,.editBtn,.toast,.question,.sr{display:none!important}
- .answer{display:grid!important}
+ .controls,.editBtn,.toast,.sr{display:none!important}
  .slide{isolation:isolate}
 }
 .row{display:grid;align-items:center;height:617px;gap:65px}
@@ -72,8 +63,6 @@ kbd{font:14px Jet;color:var(--mint)}
 .strip,.amount{display:flex;align-items:center;justify-content:space-between;border-top:2px solid var(--line);height:145px;font-size:37px}
 .strip b,.formula b,.amount b,.cost p b{color:var(--mint)}
 .chart svg{display:block;width:100%;height:auto;letter-spacing:0}
-.zonesChart{margin-top:35px}
-.countriesChart{margin-top:64px}
 .formula{font-size:37px;margin-top:28px}
 pre{font-family:Jet,monospace;line-height:1.65}
 .crossing{grid-template-columns:1190px 1fr;gap:47px}
@@ -332,8 +321,7 @@ tr>:first-child{text-align:left}
  .phoneCard,.active .phoneAura,.active .phonePulse,.active .phoneFill,.active .phoneBolt,.active .phoneCableFlow,.active .phoneSpark{animation:none!important}
 }
 
-.s5 .codeBox pre,.s8 .codeBox pre{line-height:1.44;margin-top:18px;letter-spacing:0}
-.s5 .codeBox p{font-size:24px}
+.s8 .codeBox pre{line-height:1.44;margin-top:18px;letter-spacing:0}
 .s2 header{font-size:24px}
 
 /* Slide 02: Greenhouse causal illustration */
@@ -400,4 +388,12 @@ tr>:first-child{text-align:left}
 }
 @media(prefers-reduced-motion:reduce){
  .ghgLayout,.active .ghgSmoke,.active .ghgMol,.active .ghgSunAura,.active .ghgSunPulse,.active .ghgBlanket,.active .ghgRayIn,.active .ghgRayOut,.active .ghgBounce,.active .ghgHit,.active .ghgHeatRing,.active .ghgShimmer,.active .ghgHeatArc,.active .ghgMercury,.active .ghgIceDrift,.active .ghgDrop,.active .ghgRain,.active .ghgFloodWave{animation:none!important}
+}
+@media(max-width:520px){
+ .controls{right:50%;transform:translateX(50%);font-size:14px;white-space:nowrap}
+ .controls button{padding:8px}
+ .controls kbd{display:none}
+}
+@media (prefers-reduced-motion:reduce),print{
+ .deck-stage,.slide,.slide *{transition:none!important}
 }

@@ -4,24 +4,6 @@ import {Count,eokMan,num,useSlideCount} from './Motion.jsx'
 import './demand.css'
 
 const {cells,rows,sales,renew,cpi,wage}=data.demand
-export const demandTitles=[
- '재생발전이 전력소비 증가를 따라가지 못한다',
- '소비와 재생발전의 증가량을 어떻게 구했을까?',
- '목표 연도까지 매년 얼마나 늘려야 할까?',
- '발전소를 짓고 운영하는 데 얼마나 들까?',
- '인건비에는 임금, 나머지 비용에는 물가를 적용한다',
- '그래서 최종 비용은?',
- '2300년 비용, 연봉 10억으로 모으면?',
- '화석발전 100% 대체, 더 빠른 증설과 전환 비용'
-]
-export const demandLabels=['연간 증가 추세','소비량 분석','목표별 증설 속도','2024년 가격','명목비용 계산','최종 비용','비용 체감 비교','최종 결론']
-export const demandSources=[
- '2020–2025년 증가량을 2300년까지 적용','지역에너지통계연보 · 한국전력 · OWID',
- '2026년부터 균등 증설','에너지경제연구원 · 제11차 전력수급기본계획',
- '2020–2025년 국가지표체계','2026년부터 목표 연도까지 · 명목 누계',
- '2300년 기준 · 연봉 10억 원 · 지구 나이 45.4억 년',
- '화석발전 100% 대체 시나리오 요약'
-]
 const names={setup:'소비량과 발전량 불러오기',growth:'연평균 증가량',timing:'두 추세 비교',pace:'목표 연도별 필요 발전량',
  params:'설비와 연도별 원가',cost:'2024년 가격 합계',nominal:'인건비와 물가를 적용한 명목 합계',summary:'목표 검산과 비용표 저장'}
 
@@ -40,7 +22,7 @@ function GrowthChart({inspect}){
  </div>
 }
 
-export function Listing({source}){
+function Listing({source}){
  return <pre><code>{source.trim().split(/("[^"]*"|\b(?:for|in|print|sum|annual_cost|price_schedule|from|import|def|return|assert|read_csv|query|set_index|concat)\b|\b\d+(?:\.\d+)?\b)/g).map((s,i)=><span key={i} style={{color:i%2===0?'inherit':s.startsWith('"')?'var(--mint)':/^\d/.test(s)?'var(--sun)':'#9bc9ff'}}>{s}</span>)}</code></pre>
 }
 
@@ -257,47 +239,36 @@ function EarthCompare({active,step,revealStep}){
  </div>
 }
 
-function FinalConclusion(){
- const m=data.metrics
- const ratios=rows.map(r=>r.step/renew)
- const minRatio=Math.min(...ratios),maxRatio=Math.max(...ratios)
- const minStep=Math.min(...rows.map(r=>r.step)),maxStep=Math.max(...rows.map(r=>r.step))
- return <div className="conclusionWrap">
-  <div className="conclusionLead">
-   <article className="conclusionCard problem">
-    <small className="conclusionTag orange">전환 이유 · 온실가스의 핵심 배출원</small>
-    <h2>화석연료 발전은 탄소배출의 핵심 원인</h2>
-    <div className="conclusionRow"><span>전환 부문 온실가스 (2024 · 2025)</span><b className="orange"><Count value={31.6} digits={1} suffix="%"/> · <Count value={m.ghg_mt} digits={2}/>백만 톤</b></div>
-    <div className="conclusionRow"><span>화석연료 발전량 (2025)</span><b className="orange"><Count value={m.fossil_share} digits={1} suffix="%"/> · <Count value={m.fossil_TWh} digits={2}/> TWh</b></div>
-   </article>
-   <article className="conclusionCard solution">
-    <small className="conclusionTag accent">100% 대체 조건 · 더 빠른 증설 필수</small>
-    <h2>재생에너지 발전량을 훨씬 더 많이 증설해야 함</h2>
-    <div className="conclusionRow"><span>현재 연간 증가 (소비 · 재생)</span><b>+<Count value={sales} digits={3}/> · +<Count value={renew} digits={3}/> TWh</b></div>
-    <div className="conclusionRow"><span>필요 연간 증설 (현재 대비)</span><b>+<Count value={minStep} digits={2}/>~<Count value={maxStep} digits={2}/> TWh (<Count value={minRatio} digits={1}/>~<Count value={maxRatio} digits={1}/>배)</b></div>
-   </article>
+export function Conclusion(){
+ const first=rows[0]
+ const averageNominalCost=Math.floor(first.nominal/(first.target-2025))
+ return <div className="conclusionAnswer">
+  <div>
+   <small>현재 추세를 유지하면</small>
+   <h2>늘어나는 소비를 따라잡지 못해<br/><span>전량 대체에 도달하지 못합니다.</span></h2>
   </div>
-  <section className="conclusionCosts" aria-label="목표 연도별 100% 대체 필요 비용">
-   <div className="conclusionCostHead">
-    <span>2100 · 2200 · 2300년 화석발전 100% 대체 필요 비용</span>
-    <small>2026년부터 목표 연도까지 누적 명목 총비용 · 2024년 가격 병기</small>
+  <div className="answerRatio">
+   <small>2100년까지 대체하려면</small>
+   <strong><Count value={first.step/renew} digits={1}/><em>배</em></strong>
+   <p>지금보다 빠른 재생발전량 증가 속도</p>
+   <div className="answerBudget">
+    <small>연평균 명목 투자비</small>
+    <b><Count value={averageNominalCost} suffix="조 원"/></b>
    </div>
-   <ol className="conclusionGrid">
-    {rows.map((r,idx)=><li key={r.target} className={`conclusionTier cTier${idx}`}>
-     <div className="conclusionTierHead">
-      <span>{r.target}년 목표</span>
-      <em className="conclusionBadge">증설 <Count value={r.step/renew} digits={2} suffix="배"/></em>
-     </div>
-     <strong className="conclusionCostValue"><Count value={Math.floor(r.nominal)} mode="money" suffix="조원"/></strong>
-     <div className="conclusionMeta"><span>연간 재생 증설</span><b>+<Count value={r.step} digits={3}/> TWh ({num(r.new_GW,2)} GW)</b></div>
-     <div className="conclusionMeta"><span>2024년 가격 기준</span><b><Count value={r.real} digits={1} suffix="조원"/></b></div>
-    </li>)}
-   </ol>
-  </section>
+  </div>
+  <footer>실제 폐쇄 시점을 정하려면 밤에도 저장한 전기를 공급할 수 있는지,<br/>송전망과 예비력이 충분한지, 계속 가동해야 할 발전소가 있는지 확인해야 합니다.</footer>
  </div>
 }
 
-export const demandViews=[GrowthChart,Growth,Pace,Cost,Nominal,FinalCost,EarthCompare,FinalConclusion]
+export const demandSlides=[
+ [GrowthChart,'재생발전이 전력소비 증가를 따라가지 못한다','연간 증가 추세','2020–2025년 증가량을 2300년까지 적용','s9'],
+ [Growth,'소비와 재생발전의 증가량을 어떻게 구했을까?','소비량 분석','지역에너지통계연보 · 한국전력 · OWID','s10'],
+ [Pace,'목표 연도까지 매년 얼마나 늘려야 할까?','목표별 증설 속도','2026년부터 균등 증설','s11'],
+ [Cost,'발전소를 짓고 운영하는 데 얼마나 들까?','2024년 가격','에너지경제연구원 · 제11차 전력수급기본계획','s12'],
+ [Nominal,'인건비에는 임금, 나머지 비용에는 물가를 적용한다','명목비용 계산','2020–2025년 국가지표체계','s13'],
+ [FinalCost,'그래서 최종 비용은?','최종 비용','2026년부터 목표 연도까지 · 명목 누계','s14',true],
+ [EarthCompare,'2300년 비용, 연봉 10억으로 모으면?','비용 체감 비교','2300년 기준 · 연봉 10억 원 · 지구 나이 45.4억 년','s15',true]
+]
 
 export function DemandDetail({pricing}){
  const ids=pricing?['params','cost','nominal','summary']:['setup','growth','timing','pace']

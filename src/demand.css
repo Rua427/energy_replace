@@ -90,45 +90,28 @@
  .finalCostRow,.earthReveal{transition:none}
  .active .earthFloat,.active .earthSpin,.active .earthClouds,.active .earthOrbit,.active .earthAura,.active .earthStar{animation:none!important}
 }
-.s16 h1{font-size:70px}
-.conclusionWrap{display:flex;flex-direction:column;gap:24px;margin-top:24px}
-.conclusionLead{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.conclusionCard{background:#041f27;border-left:6px solid var(--mint);padding:24px 32px;min-width:0}
-.conclusionCard.problem{border-left-color:var(--sun)}
-.conclusionTag{display:block;font-size:24px;font-weight:650}
-.conclusionTag.orange{color:var(--sun)}
-.conclusionTag.accent{color:var(--mint)}
-.conclusionCard h2{font-size:32px;line-height:1.3;letter-spacing:-.03em;margin-top:10px;font-weight:750}
-.conclusionRow{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);height:54px;font-size:24px;color:var(--soft)}
-.conclusionCard h2+.conclusionRow{margin-top:16px}
-.conclusionRow b{color:var(--mint);font-size:25px;white-space:nowrap}
-.conclusionRow b.orange{color:var(--sun)}
-.conclusionCostHead{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:14px}
-.conclusionCostHead span{font-size:28px;font-weight:700;color:var(--paper)}
-.conclusionCostHead small{font-size:23px;color:var(--soft)}
-.conclusionGrid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.conclusionTier{background:#041f27;border-left:6px solid var(--mint);padding:24px 28px;min-width:0}
-.conclusionTier.cTier1{border-left-color:var(--sun)}
-.conclusionTier.cTier2{border-left-color:#ff8566;background:linear-gradient(135deg,rgba(255,133,102,.15),#041f27 68%)}
-.conclusionTierHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.conclusionTierHead span{font-size:31px;font-weight:750;color:var(--paper)}
-.conclusionBadge{font-size:21px;font-weight:700;padding:5px 12px;border-radius:999px;background:#113943;color:var(--mint);letter-spacing:-.02em;white-space:nowrap}
-.cTier1 .conclusionBadge{color:var(--sun)}
-.cTier2 .conclusionBadge{color:#ff8566;background:rgba(255,133,102,.18)}
-.conclusionCostValue{font-size:50px;line-height:1.15;margin:18px 0 20px;white-space:nowrap;letter-spacing:-.04em;color:var(--mint)}
-.cTier1 .conclusionCostValue{color:var(--sun)}
-.cTier2 .conclusionCostValue{color:#ff8566}
-.conclusionMeta{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);height:50px;font-size:22px;color:var(--soft)}
-.conclusionMeta b{color:var(--paper);font-size:23px;white-space:nowrap}
-.active .conclusionWrap{animation:enter .45s both}
-.active .conclusionTier{animation:enter .5s both}
-.active .conclusionTier:nth-child(2){animation-delay:.1s}
-.active .conclusionTier:nth-child(3){animation-delay:.2s}
-@media print{
- .conclusionWrap,.conclusionTier{animation:none!important}
+.conclusionSlide h1{font-size:72px}
+.conclusionSlide header{font-size:27px}
+.conclusionAnswer{display:grid;grid-template-columns:1fr 590px;align-items:center;height:660px;column-gap:85px;grid-template-rows:490px auto}
+.conclusionAnswer h2{font-size:64px;line-height:1.48;letter-spacing:-.04em;margin-top:24px}
+.conclusionAnswer h2 span{color:var(--mint)}
+.answerRatio{border-left:2px solid var(--line);padding-left:75px}
+.answerRatio strong{font-size:173px;line-height:1.2;color:var(--sun)}
+.answerRatio em{font-size:75px;margin-left:14px}
+.answerRatio p{font-size:30px;line-height:1.55;color:var(--soft)}
+.answerBudget{
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ gap:6px;
+ margin-top:26px;
+ padding-top:22px;
+ border-top:2px solid var(--line);
 }
-@media(prefers-reduced-motion:reduce){
- .conclusionWrap,.conclusionTier{animation:none!important}
+.answerBudget b{color:var(--mint);font-size:62px;line-height:1.15;letter-spacing:-.04em}
+.conclusionAnswer footer{grid-column:1/-1;font-size:37px;line-height:1.6;color:var(--soft);border-top:2px solid var(--line);padding-top:32px}
+@media screen and (prefers-reduced-motion:no-preference){
+ .active .conclusionAnswer{animation:enter .45s both}
 }
 
 /* Keep the notebook input, calculation and output visible together. */

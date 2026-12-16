@@ -27,7 +27,7 @@ function rebuild() {
   })
 }
 
-for (const path of ['src', 'assets', '발표대본.md', '발표대본-B.md', '발표대본-C.md', 'demand.ipynb', 'sales_2025.csv', 'check_demand.py', 'build.mjs', 'figures.py', 'nominal.py']) {
+for (const path of ['src', 'assets', '발표대본-C.md', 'demand.ipynb', 'sales_2025.csv', 'check_demand.py', 'build.mjs', 'figures.py', 'nominal.py']) {
   watch(path, {recursive: true}, () => {
     clearTimeout(timer)
     timer = setTimeout(rebuild, 300)

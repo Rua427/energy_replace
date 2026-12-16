@@ -98,13 +98,17 @@ def map_svg(raw,z,key):
         s+=label(a,b-10,zone,PAPER,align,28,650)+counter_label(a,b+28,by_zone[zone],1,'%',MINT,align,33,750)
     return s
 
-def observed_charts(out, kr, country, save):
+def fuel_chart(kr, save):
     s=''
     for i,(t,k) in enumerate(zip(['석탄','가스','석유'],['coal','gas','oil'])):
         v=kr.loc[2025,k+'_electricity']
         y=62+i*112
         s+=label(0,y,t,PAPER,'start',36)+line(105,y-12,105+v*2.25,y-12,ORANGE,34)+counter_label(733,y,v,2,'',PAPER,'end',40,700)
     save('fuel',740,330,s)
+
+
+def observed_charts(out, kr, country, save):
+    fuel_chart(kr, save)
     s=legend([(190,PAPER,'소비량',''),(480,MINT,'재생발전량','')])
     s+=label(1360,40,'소비량 / 재생발전량 (TWh)',SOFT,'end')+label(1680,40,'소비 대비',SOFT,'end')
     rows=pd.read_csv(out.parent/'B_zones.csv').sort_values('consumption_GWh',ascending=False)
