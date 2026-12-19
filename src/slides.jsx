@@ -16,12 +16,15 @@ function Wind({x,y,s,angle,fill}){
  </g>
 }
 function Cover(){
- return <svg className="cover" aria-hidden="true" viewBox="0 0 1920 1080">
-  <defs><linearGradient id="sun" x2="0" y2="1"><stop stopColor="#f9ef99"/><stop offset="1" stopColor="#ffa376"/></linearGradient></defs>
-  <circle cx="1480" cy="591" r="333" fill="url(#sun)"/>
-  <Wind x={1125} y={695} s={.55} angle={40} fill="#79b5ac"/><Wind x={1810} y={696} s={.59} angle={23} fill="#79b5ac"/><Wind x={1520} y={451} s={1.08} angle={12} fill="#325866"/>
-  {Array.from({length:36},(_,i)=><path key={i} d={`M-10 ${810+i*10}Q380 ${740+i*16} 820 ${826+i*8} T1540 ${804+i*4} T1930 ${715+i*10}V1200H-10Z`} fill="#082933" stroke="#62e3c1" strokeOpacity=".56" strokeWidth="2"/>)}
- </svg>
+ return <>
+  <svg className="cover" aria-hidden="true" viewBox="0 0 1920 1080">
+   <defs><linearGradient id="sun" x2="0" y2="1"><stop stopColor="#f9ef99"/><stop offset="1" stopColor="#ffa376"/></linearGradient></defs>
+   <circle cx="1480" cy="591" r="333" fill="url(#sun)"/>
+   <Wind x={1125} y={695} s={.55} angle={40} fill="#79b5ac"/><Wind x={1810} y={696} s={.59} angle={23} fill="#79b5ac"/><Wind x={1520} y={451} s={1.08} angle={12} fill="#325866"/>
+   {Array.from({length:36},(_,i)=><path key={i} d={`M-10 ${810+i*10}Q380 ${740+i*16} 820 ${826+i*8} T1540 ${804+i*4} T1930 ${715+i*10}V1200H-10Z`} fill="#082933" stroke="#62e3c1" strokeOpacity=".56" strokeWidth="2"/>)}
+  </svg>
+  <footer className="coverAuthors">김다겸 · 배진우 · 서재일 · 최영현</footer>
+ </>
 }
 function GreenhouseGraphic(){
  return <svg className="ghgSvg" viewBox="0 0 1700 490" role="img" aria-label="화력발전소 굴뚝에서 배출된 온실가스가 대기층을 두껍게 만들어 태양열이 빠져나가지 못하고 지표면 사이를 되튕기며 갇히고, 이로 인해 온도계가 상승하며 빙하 융해·폭염·폭우 침수가 발생하는 과정을 글자 없이 표현한 인과 단면 일러스트">
